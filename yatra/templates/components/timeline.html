@@ -1,0 +1,114 @@
+{# One day of the itinerary, grouped into morning, afternoon and evening. #}
+{% macro kind_icon(kind) -%}
+{{ {"arrival": "train-front", "departure": "train-front", "meal": "utensils", "free": "bed-double", "visit": "landmark"}[kind] }}
+{%- endmacro %}
+
+{% macro minutes(value) -%}
+{%- if value >= 60 -%}{{ value // 60 }} h{% if value % 60 %} {{ value % 60 }} min{% endif %}{%- else -%}{{ value }} min{%- endif -%}
+{%- endmacro %}
+
+{% macro source_link(item) -%}
+{%- if item.source -%}
+<span class="source-tag">Source: {% if item.sourceUrl %}<a href="{{ item.sourceUrl }}" target="_blank" rel="noopener">{{ item.source }}</a>{% else %}{{ item.source }}{% endif %}</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro day_block(day, plan, editable) %}
+{% set periods = [("Morning", "sunrise", "00:00", "12:00"), ("Afternoon", "sun-medium", "12:00", "17:00"), ("Evening", "moon", "17:00", "24:00")] %}
+<article class="day" id="day-{{ day.day }}" data-day="{{ day.day }}">
+  <header class="day__head">
+    <div>
+      <p class="day__number">Day {{ day.day }}{% if day.date %} · <time datetime="{{ day.date }}">{{ day.date | weekday }}</time>{% endif %}</p>
+      <h3 class="day__title">{{ day.title }}</h3>
+      {% if day.note %}<p class="muted">{{ day.note }}</p>{% endif %}
+    </div>
+    <div class="day__facts">
+      {% if day.weather %}
+      <span class="fact" title="Forecast from Open-Meteo"><svg class="icon"><use href="#i-{{ 'cloud-rain' if day.weather.wet else 'cloud-sun' }}"/></svg>
+        {{ day.weather.summary }}, {{ day.weather.tempMin | round | int }}–{{ day.weather.tempMax | round | int }}°C</span>
+      {% elif plan.startDate %}
+      <span class="fact muted"><svg class="icon"><use href="#i-cloud"/></svg>No forecast yet for this date</span>
+      {% endif %}
+      <span class="fact"><svg class="icon"><use href="#i-route"/></svg>{{ day.km }} km between sights
+        {{ "by road" if day.route else "(straight line)" }}</span>
+    </div>
+  </header>
+  {% for label, icon, start, end in periods %}
+    {% set items = day["items"] | selectattr("time", ">=", start) | selectattr("time", "<", end) | list %}
+    {% if items %}
+    <section class="period">
+      <h4 class="period__label"><svg class="icon"><use href="#i-{{ icon }}"/></svg>{{ label }}</h4>
+      <ol class="stops">
+        {% for item in items %}
+        {% set stop_id = item.placeId or (item.venue.id if item.venue else none) %}
+        <li class="stop stop--{{ item.kind }}" {% if stop_id %}id="stop-{{ stop_id | replace(':', '-') }}" data-stop="{{ stop_id }}"{% endif %}>
+          {% if item.travelMin and item.kind == "visit" %}
+          <p class="stop__travel"><svg class="icon"><use href="#i-car"/></svg>{% if item.travelKm < 0.1 %}Next door, a short walk{% else %}{{ minutes(item.travelMin) }} · {{ item.travelKm }} km
+            {{ "by road" if (item.travelBasis or "").startswith("road") else "straight line, approximate" }}{% endif %}</p>
+          {% endif %}
+          <div class="stop__row">
+            <p class="stop__time"><time>{{ item.time }}</time><span class="muted">{{ minutes(item.durationMin) }}</span></p>
+            {% if item.kind == "visit" %}
+            <div class="place-card">
+              {% if item.image %}<img class="place-card__image" src="{{ item.image | thumb(330) }}" alt=""
+                   width="330" height="248" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}
+              <div class="place-card__body">
+                <h5 class="place-card__title">{{ item.title }}</h5>
+                {% if item.description %}<p class="place-card__desc place-card__desc--short">{{ item.description }}</p>{% endif %}
+                {% if item.why %}<p class="place-card__why"><span class="why-label">Why</span> {{ item.why }}</p>{% endif %}
+                {% if item.alsoHere %}<p class="place-card__also">Also on this visit: {{ item.alsoHere | join(", ") }}</p>{% endif %}
+                <p class="place-card__meta">
+                  {% if item.category %}<span class="tag">{{ item.category }}</span>{% endif %}
+                  {% if item.indoor %}<span class="tag">Indoor</span>{% endif %}
+                  <span title="{{ item.costBasis }}"><svg class="icon"><use href="#i-ticket"/></svg>{% if item.cost %}About {{ item.cost | money(plan.budget.currency) }} for {{ plan.travellers }}{% else %}{{ "Free entry" if item.costBasis and "OpenStreetMap" in item.costBasis else "Usually free" }}{% endif %}</span>
+                  {% if item.lat %}<button class="text-link place-card__map" type="button" data-show-on-map="{{ item.lat }},{{ item.lon }}">Show on map</button>{% endif %}
+                  {% if editable %}<button class="text-link text-link--danger" type="button" data-remove-stop="{{ item.title }}" aria-label="Remove {{ item.title }} from the plan">Remove</button>{% endif %}
+                </p>
+                {% if item.timingNote %}<p class="place-card__warn"><svg class="icon"><use href="#i-circle-alert"/></svg>{{ item.timingNote }}</p>{% endif %}
+                <details class="more">
+                  <summary>Details</summary>
+                  <div class="more__body">
+                    {% if item.address %}<p class="more__line"><svg class="icon"><use href="#i-map-pin"/></svg>{{ item.address }}</p>{% endif %}
+                    {% if item.openingHours %}<p class="more__line"><svg class="icon"><use href="#i-clock"/></svg>Listed hours: {{ item.openingHours }}</p>{% endif %}
+                    {% if item.costBasis %}<p class="more__line"><svg class="icon"><use href="#i-ticket"/></svg>{{ item.costBasis }}</p>{% endif %}
+                    <p class="place-card__actions">
+                      {% if item.url %}<a class="text-link" href="{{ item.url }}" target="_blank" rel="noopener">About this place <svg class="icon"><use href="#i-external-link"/></svg></a>{% endif %}
+                    </p>
+                    <p class="place-card__source">{{ source_link(item) }}</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+            {% else %}
+            <div class="stop__plain">
+              <p class="stop__title"><svg class="icon"><use href="#i-{{ kind_icon(item.kind) }}"/></svg>{{ item.title }}</p>
+              {% if item.description %}<p class="stop__desc">{{ item.description }}</p>{% endif %}
+              {% if item.venue or item.why %}
+              <details class="more">
+                <summary>Details</summary>
+                <div class="more__body">
+                  {% if item.why %}<p class="small">{{ item.why }}</p>{% endif %}
+                  {% if item.openingHours %}<p class="more__line"><svg class="icon"><use href="#i-clock"/></svg>Listed hours: {{ item.openingHours }}</p>{% endif %}
+                  {% if item.kind == "meal" %}<p class="more__line muted">Price not known: OpenStreetMap doesn't list prices.</p>{% endif %}
+                  {% if item.venue %}
+                  <p class="venue-links small">
+                    {% if item.venue.website %}<a href="{{ item.venue.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
+                    {% if item.venue.url %}<a href="{{ item.venue.url }}" target="_blank" rel="noopener">OpenStreetMap</a>{% endif %}
+                    {% if item.lat %}<button class="text-link" type="button" data-show-on-map="{{ item.lat }},{{ item.lon }}">Show on map</button>{% endif %}
+                  </p>
+                  {% endif %}
+                </div>
+              </details>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+  {% endfor %}
+  {% if day.route %}<p class="small muted">Road distances: {{ day.route.source }}.</p>{% endif %}
+</article>
+{% endmacro %}

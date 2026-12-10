@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Plan a trip · Yatra{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1 class="display-2">Plan a trip</h1>
+  <p class="lead muted">Describe it in a sentence, fill in the details below, or both. Nothing is required except a place or an idea; the planner asks about anything it can't work out.</p>
+</section>
+
+<section class="wrap planner">
+  <form class="planner__form card" id="planner-form" novalidate data-preferences='{{ preferences | tojson }}'>
+    <div class="field field--wide">
+      <label for="plan-prompt">Your trip in your words</label>
+      <textarea id="plan-prompt" name="prompt" rows="3" maxlength="1000"
+                placeholder="A relaxed week in Kerala with backwaters and tea gardens, two adults, mid-range hotels">{{ prefill }}</textarea>
+    </div>
+
+    <details class="planner__details" {% if not prefill %}open{% endif %}>
+      <summary>Trip details <span class="muted">(optional)</span></summary>
+      <div class="field-grid">
+        <div class="field">
+          <label for="destination">Destination</label>
+          <input id="destination" name="destination" maxlength="120" value="{{ destination }}" placeholder="Udaipur, Bombay, Pink City…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="origin">Travelling from</label>
+          <input id="origin" name="origin" maxlength="120" placeholder="Bengaluru" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="startDate">Start date</label>
+          <input id="startDate" name="startDate" type="date">
+        </div>
+        <div class="field">
+          <label for="endDate">End date</label>
+          <input id="endDate" name="endDate" type="date">
+        </div>
+        <div class="field">
+          <label for="days">Or number of days</label>
+          <input id="days" name="days" type="number" min="1" max="14" inputmode="numeric" placeholder="3">
+        </div>
+        <div class="field">
+          <label for="travellers">Travellers</label>
+          <input id="travellers" name="travellers" type="number" min="1" max="12" inputmode="numeric" placeholder="2">
+        </div>
+        <div class="field">
+          <label for="budget">Total budget</label>
+          <div class="input-group">
+            <input id="budget" name="budget" type="number" min="1" step="500" inputmode="numeric" placeholder="50000">
+            <select name="currency" aria-label="Currency">
+              {% for c in ["INR", "USD", "EUR", "GBP"] %}<option>{{ c }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="style">Stays</label>
+          <select id="style" name="style">
+            <option value="">Let Yatra decide</option>
+            <option value="budget">Budget</option>
+            <option value="mid">Mid-range</option>
+            <option value="luxury">Luxury</option>
+          </select>
+        </div>
+        <fieldset class="field field--wide">
+          <legend>Pace</legend>
+          <div class="segmented">
+            {% for value, label in [("", "Any"), ("relaxed", "Relaxed"), ("balanced", "Balanced"), ("packed", "Packed")] %}
+            <label><input type="radio" name="pace" value="{{ value }}" {% if not value %}checked{% endif %}><span>{{ label }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <fieldset class="field field--wide">
+          <legend>Interests</legend>
+          <div class="chip-set">
+            {% for interest in interests %}
+            <label class="chip chip--toggle"><input type="checkbox" name="interests" value="{{ interest }}"><span>{{ interest | capitalize }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="field field--wide">
+          <label for="notes">Anything else</label>
+          <input id="notes" name="notes" maxlength="500" placeholder="Vegetarian food, no long drives">
+        </div>
+      </div>
+    </details>
+
+    <p class="form-error" id="planner-error" role="alert" hidden></p>
+    <div class="planner__actions">
+      <button class="button button--accent button--large" type="submit" id="planner-submit">
+        Plan my trip <svg class="icon"><use href="#i-arrow-right"/></svg>
+      </button>
+      <button class="button button--ghost" type="button" id="use-preferences" hidden>Use my last preferences</button>
+    </div>
+  </form>
+
+  <aside class="planner__aside">
+    <h2 class="display-3">What happens next</h2>
+    <p class="muted">Five agents take your request in turn. You'll watch each one work, and you'll land on your trip page when they finish. It usually takes 10 to 40 seconds, depending on how quickly the map and weather services answer.</p>
+    {% with mode="intro" %}{% include "components/agent_list.html" %}{% endwith %}
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/planner.js') }}"></script>
+{% endblock %}

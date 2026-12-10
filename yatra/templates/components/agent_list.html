@@ -1,0 +1,16 @@
+{# The five agents as stops on one route. `mode` is "intro" (landing) or "live" (progress). #}
+<ol class="agent-route{% if mode == 'live' %} agent-route--live{% endif %}" {% if mode == 'live' %}aria-live="polite"{% endif %}>
+  {% for agent in agent_cards %}
+  <li class="agent-stop" data-agent="{{ agent.name }}" data-state="waiting">
+    <span class="agent-stop__marker" aria-hidden="true"><svg class="icon"><use href="#i-{{ agent.icon }}"/></svg></span>
+    <div class="agent-stop__body">
+      <div class="agent-stop__head">
+        <h3 class="agent-stop__name">{{ agent.name }}</h3>
+        {% if mode == 'live' %}<span class="status-pill" data-status>Waiting</span>{% endif %}
+      </div>
+      <p class="agent-stop__role">{{ agent.role }}</p>
+      {% if mode == 'live' %}<p class="agent-stop__activity" data-activity></p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>

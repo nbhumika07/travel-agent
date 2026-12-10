@@ -1,0 +1,235 @@
+{
+ "version": 0.6,
+ "elements": [
+  {
+   "type": "node",
+   "id": 1534472646,
+   "lat": 26.9251714,
+   "lon": 75.8015332,
+   "tags": {
+    "name": "Dera Rawatsar - Heritage Hotel",
+    "stars": "3",
+    "tourism": "hotel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2073268131,
+   "lat": 26.9229753,
+   "lon": 75.80485,
+   "tags": {
+    "name": "Alsisar's Haveli",
+    "tourism": "hotel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2140969093,
+   "lat": 26.9155935,
+   "lon": 75.8043122,
+   "tags": {
+    "name": "Ever Green",
+    "tourism": "guest_house"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2583229954,
+   "lat": 26.9168711,
+   "lon": 75.8201955,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Ganesh Restaurant"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2684968689,
+   "lat": 26.9196343,
+   "lon": 75.8254983,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "indian",
+    "name": "Laxmi Mishthan Bhandar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2749428859,
+   "lat": 26.9298505,
+   "lon": 75.8085502,
+   "tags": {
+    "addr:street": "Chand Pole",
+    "name": "Bissau Palace Hotel",
+    "tourism": "hotel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3408348664,
+   "lat": 26.9230065,
+   "lon": 75.8016881,
+   "tags": {
+    "addr:street": "Station Road",
+    "name": "Jai Mangal Palace",
+    "tourism": "hotel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3806698412,
+   "lat": 26.9165347,
+   "lon": 75.8107186,
+   "tags": {
+    "name": "Hotel Rangoli",
+    "tourism": "hotel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4218873784,
+   "lat": 26.9207579,
+   "lon": 75.8351214,
+   "tags": {
+    "name": "Karnot Mahal",
+    "tourism": "hotel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4297704489,
+   "lat": 26.9292673,
+   "lon": 75.828382,
+   "tags": {
+    "addr:street": "Chandi ki Taksal",
+    "name": "Zostel",
+    "opening_hours": "24/7",
+    "tourism": "hostel",
+    "website": "https://www.zostel.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4466075493,
+   "lat": 26.9270367,
+   "lon": 75.8281377,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "indian",
+    "name": "Kailash Restaurant",
+    "name:en": "Kailash Restaurant"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4744500823,
+   "lat": 26.9171606,
+   "lon": 75.8145919,
+   "tags": {
+    "addr:street": "Mirza Ismail Road",
+    "amenity": "cafe",
+    "name": "India Coffe House",
+    "name:en": "India Coffe Housepk look ii",
+    "opening_hours": "Mo-Su 08:00-21:00"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4959426923,
+   "lat": 26.9331035,
+   "lon": 75.8372573,
+   "tags": {
+    "addr:street": "Gangapole",
+    "amenity": "restaurant",
+    "cuisine": "indian",
+    "diet:vegetarian": "yes",
+    "name": "Samode Haveli , Jaipur",
+    "name:en": "Samode Haveli"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5249299221,
+   "lat": 26.923806,
+   "lon": 75.827314,
+   "tags": {
+    "addr:street": "Badi Chaupar",
+    "amenity": "cafe",
+    "cuisine": "sandwich;regional;international;cake;pasta",
+    "diet:vegetarian": "only",
+    "name": "The Tattoo Cafe",
+    "opening_hours": "Mo-Su 08:00-23:00"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5283298222,
+   "lat": 26.9304622,
+   "lon": 75.8283513,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "grill;indian",
+    "name": "Hawk View Roof Top Restaurant"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5344204721,
+   "lat": 26.925004,
+   "lon": 75.8159025,
+   "tags": {
+    "amenity": "fast_food",
+    "name": "Street food and chai corner"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6720185487,
+   "lat": 26.9181264,
+   "lon": 75.8071574,
+   "tags": {
+    "addr:street": "Gopinath Marg, Purohit Ji ka bhag",
+    "name": "Backpackers Headquarter Hostel",
+    "opening_hours": "24/7",
+    "tourism": "hostel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7250139186,
+   "lat": 26.9266184,
+   "lon": 75.8269278,
+   "tags": {
+    "addr:street": "Kabutro ka chowk",
+    "amenity": "restaurant",
+    "cuisine": "indian;international",
+    "name": "Blue door Cafe  , Jaipur",
+    "name:en": "Blue Door Cafe",
+    "opening_hours": "Mo-Su 09:00-22:00"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7153511253,
+   "lat": 26.9190838,
+   "lon": 75.8049219,
+   "tags": {
+    "addr:street": "Gopinath Marg",
+    "name": "Horn Ok Please Hostel Jaipur",
+    "tourism": "hostel",
+    "website": "https://www.hophosteljaipur.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10561385109,
+   "lat": 26.9221585,
+   "lon": 75.8300509,
+   "tags": {
+    "addr:street": "Ramganj Bazaar",
+    "amenity": "restaurant",
+    "name": "Kabul Chicken Sajji"
+   }
+  }
+ ]
+}

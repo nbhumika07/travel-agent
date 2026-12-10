@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}My trips · Yatra{% endblock %}
+{% block content %}
+<section class="wrap page-head page-head--row">
+  <div>
+    <h1 class="display-2">My trips</h1>
+    <p class="lead muted">Saved on this computer. Every change you made is kept as a version.</p>
+  </div>
+  <a class="button button--accent" href="{{ url_for('main.planner') }}"><svg class="icon"><use href="#i-plus"/></svg>New trip</a>
+</section>
+<section class="wrap">
+  {% if storage == "memory" %}
+  <div class="notice notice--warn"><svg class="icon"><use href="#i-circle-alert"/></svg><p>The database file couldn't be opened, so trips are kept only until the server stops.</p></div>
+  {% endif %}
+  {% if trips %}
+  <ul class="trip-list" id="trip-list">
+    {% for t in trips %}
+    <li class="trip-row" data-trip="{{ t.id }}">
+      <a class="trip-row__link" href="{{ url_for('main.trip_results', trip_id=t.id) }}">
+        <span class="trip-row__media">{% if t.image %}<img src="{{ t.image }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}</span>
+        <span class="trip-row__body">
+          <span class="trip-row__title">{{ t.title }}</span>
+          <span class="muted small">{{ t.destination }}, {{ t.country }} · {% if t.startDate %}{{ t.startDate | longdate }}{% else %}dates open{% endif %} · {{ t.travellers }} traveller{{ 's' if t.travellers > 1 }} · version {{ t.version }}</span>
+          {% if t.status == "needs_input" %}<span class="tag tag--warn">Needs your decision</span>{% endif %}
+        </span>
+        <span class="trip-row__total num">{{ t.total | money(t.currency) }}</span>
+      </a>
+      <div class="trip-row__actions">
+        <a class="button button--small" href="{{ url_for('main.trip_results', trip_id=t.id) }}">Continue</a>
+        <button class="icon-button" type="button" data-delete-trip="{{ t.id }}" data-title="{{ t.title }}" aria-label="Delete {{ t.title }}"><svg class="icon"><use href="#i-trash-2"/></svg></button>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="empty-state" id="trips-empty" {% if trips %}hidden{% endif %}>
+    <svg class="icon icon--lg"><use href="#i-map-pin"/></svg>
+    <h2 class="display-3">No trips yet</h2>
+    <p class="muted">Describe a trip in one sentence and the agents will plan it.</p>
+    <a class="button button--accent" href="{{ url_for('main.planner') }}">Plan my first trip</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/trips.js') }}"></script>
+{% endblock %}

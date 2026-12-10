@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+{% from "components/timeline.html" import day_block %}
+{% block title %}{{ plan.title }} · Yatra{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}
+{% block body_class %}page-trip{% endblock %}
+{% set budget = plan.budget %}
+{% set cur = budget.currency %}
+{% set editable = plan.version == latest and not shared_token %}
+{% block content %}
+<script type="application/json" id="plan-data">{{ plan_json }}</script>
+
+<section class="trip-hero">
+  {% if plan.destination.image %}
+  <img class="trip-hero__image" src="{{ plan.destination.image | thumb(1280) }}" alt="" width="1280" height="853"
+       fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
+  {% endif %}
+  <div class="wrap trip-hero__inner">
+    <p class="trip-hero__eyebrow">{% if shared_token %}Shared trip (read-only){% else %}<a href="{{ url_for('main.my_trips') }}">My trips</a>{% endif %} / {{ plan.destination.name }}{% if plan.destination.region and plan.destination.region != plan.destination.name %}, {{ plan.destination.region }}{% endif %}, {{ plan.destination.country }}</p>
+    <h1 class="display-1">{{ plan.title }}</h1>
+    <p class="lead">{{ plan.summary }}</p>
+    <ul class="trip-facts">
+      <li><svg class="icon"><use href="#i-calendar"/></svg>{% if plan.startDate %}{{ plan.startDate | longdate }} to {{ plan.endDate | longdate }}{% else %}{{ plan.days }} day{{ 's' if plan.days > 1 }}, dates open{% endif %}</li>
+      <li><svg class="icon"><use href="#i-users"/></svg>{{ plan.travellers }} traveller{{ 's' if plan.travellers > 1 }}</li>
+      <li><svg class="icon"><use href="#i-footprints"/></svg>{{ plan.pace | capitalize }} pace</li>
+      <li><svg class="icon"><use href="#i-bed-double"/></svg>{{ {"budget": "Budget", "mid": "Mid-range", "luxury": "Luxury"}[plan.style] }} stays</li>
+      <li><svg class="icon"><use href="#i-wallet"/></svg>About {{ budget.total | money(cur) }} in total</li>
+      {% if plan.journey %}<li><svg class="icon"><use href="#i-train-front"/></svg>{{ plan.journey.label | capitalize }}{{ " (overnight)" if plan.journey.overnight }} from {{ plan.origin.name }}, about {{ plan.journey.hours }} h each way</li>{% endif %}
+      {% if plan.diet %}<li><svg class="icon"><use href="#i-leaf"/></svg>{{ plan.diet | capitalize }} food</li>{% endif %}
+    </ul>
+    <div class="button-row trip-actions">
+      <a class="button button--accent button--small" href="{{ url_for('main.shared_pdf', token=shared_token) if shared_token else url_for('main.export_pdf', trip_id=plan.id, version=plan.version) }}">
+        <svg class="icon"><use href="#i-external-link"/></svg>Download PDF</a>
+      <button class="button button--ghost-light button--small" type="button" id="copy-itinerary">
+        <svg class="icon"><use href="#i-copy"/></svg>Copy itinerary</button>
+      {% if not shared_token %}
+      <button class="button button--ghost-light button--small" type="button" id="share-toggle" aria-expanded="false" aria-controls="share-panel">
+        <svg class="icon"><use href="#i-send"/></svg>Share</button>
+      {% endif %}
+    </div>
+    {% if not shared_token %}
+    <div class="share-panel" id="share-panel" hidden data-shared="{{ 'true' if share_token else 'false' }}"
+         data-url="{{ url_for('main.shared_trip', token=share_token, _external=True) if share_token else '' }}">
+      <p class="small" id="share-text"></p>
+      <div class="share-panel__row">
+        <input type="text" id="share-url" readonly aria-label="Share link" hidden>
+        <button class="button button--small" type="button" id="share-copy" hidden>Copy link</button>
+        <button class="button button--small" type="button" id="share-on">Create a read-only link</button>
+        <button class="button button--ghost-light button--small" type="button" id="share-off" hidden>Turn off sharing</button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<nav class="trip-tabs" aria-label="Trip sections">
+  <div class="wrap trip-tabs__inner">
+    <a href="#itinerary">Itinerary</a>
+    <a href="#map-section">Map</a>
+    <a href="#budget">Budget</a>
+    <a href="#stay-eat">Stay &amp; eat</a>
+    <a href="#ideas">More ideas</a>
+    {% if not shared_token %}<a href="#versions">Versions <span class="count">{{ versions | length }}</span></a>{% endif %}
+  </div>
+</nav>
+
+<div class="wrap trip-layout">
+  <div class="trip-main">
+    {% if shared_token %}
+    <div class="notice notice--info" role="status"><svg class="icon"><use href="#i-info"/></svg>
+      <p>This is a read-only copy of a Yatra trip shared with you. Costs are estimates; check prices and opening hours before you go.</p></div>
+    {% elif not editable %}
+    <div class="notice notice--info" role="status">
+      <svg class="icon"><use href="#i-history"/></svg>
+      <p>You're looking at version {{ plan.version }}. The latest is version {{ latest }}. <a href="{{ url_for('main.trip_results', trip_id=plan.id) }}">Go to the latest version</a></p>
+    </div>
+    {% endif %}
+    {% if plan.needsInput and editable %}
+    <section class="notice notice--warn" aria-live="polite">
+      <svg class="icon"><use href="#i-circle-help"/></svg>
+      <div>
+        <p><strong>{{ plan.needsInput.question }}</strong></p>
+        <div class="button-row">
+          {% for option in plan.needsInput.options %}
+          <button class="button button--small {{ 'button--ghost' if not loop.first }}" type="button"
+                  {% if option.instruction == "__accept__" %}data-accept-plan{% else %}data-change="{{ option.instruction or option.label }}"{% endif %}>{{ option.label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+    {% for warning in plan.warnings %}
+    <div class="notice notice--warn"><svg class="icon"><use href="#i-circle-alert"/></svg><p>{{ warning }}</p></div>
+    {% endfor %}
+
+    {% if editable %}
+    <section class="card change-box" aria-labelledby="change-title">
+      <h2 id="change-title" class="display-3">Change this trip</h2>
+      <form id="change-form" class="change-box__form">
+        <label class="visually-hidden" for="change-input">Describe a change</label>
+        <input id="change-input" name="instruction" maxlength="500" required placeholder="Make it cheaper, add a day, swap the museum for a market…">
+        <button class="button" type="submit">Update plan</button>
+      </form>
+      <div class="chip-row">
+        {% for suggestion in ["Make it more relaxed", "Make it cheaper", "Add one more day", "More food experiences"] %}
+        <button class="chip" type="button" data-change="{{ suggestion }}">{{ suggestion }}</button>
+        {% endfor %}
+      </div>
+      <p class="muted small">Each change is saved as a new version. Earlier versions stay in the history below.</p>
+    </section>
+    {% endif %}
+
+    <section id="itinerary" class="trip-section" aria-labelledby="itinerary-title">
+      <h2 id="itinerary-title" class="display-2">Itinerary</h2>
+      {% for day in plan.itinerary %}
+        {{ day_block(day, plan, editable) }}
+      {% endfor %}
+    </section>
+
+    <section id="map-section" class="trip-section" aria-labelledby="map-title">
+      <div class="section__head section__head--row">
+        <h2 id="map-title" class="display-2">Map</h2>
+        <div class="map-filters" role="group" aria-label="Show on the map">
+          <label class="chip chip--toggle"><input type="checkbox" data-layer="sights" checked><span>Sights</span></label>
+          <label class="chip chip--toggle"><input type="checkbox" data-layer="stays" checked><span>Stays</span></label>
+          <label class="chip chip--toggle"><input type="checkbox" data-layer="food" checked><span>Food</span></label>
+          <label class="chip chip--toggle"><input type="checkbox" data-layer="routes" checked><span>Routes</span></label>
+        </div>
+      </div>
+      <div class="map" id="trip-map" role="region" aria-label="Map of the trip"></div>
+      <ul class="map-legend muted small">
+        <li><span class="legend-dot legend-dot--sight"></span>Sight (numbered in visiting order; click to see it in the plan)</li>
+        <li><span class="legend-dot legend-dot--stay"></span>Place to stay</li>
+        <li><span class="legend-dot legend-dot--food"></span>Place to eat</li>
+        <li><span class="legend-line"></span>Day route: along roads when the routing service answered, otherwise a straight line</li>
+      </ul>
+    </section>
+
+    <section id="budget" class="trip-section" aria-labelledby="budget-title">
+      <h2 id="budget-title" class="display-2">Budget</h2>
+      <p class="muted">All amounts are estimates for {{ plan.travellers }} traveller{{ 's' if plan.travellers > 1 }}, not live prices or bookings.</p>
+      <div class="budget-summary">
+        <div class="stat"><p class="stat__label">Estimated total</p><p class="stat__value">{{ budget.total | money(cur) }}</p></div>
+        <div class="stat"><p class="stat__label">Per traveller</p><p class="stat__value">{{ budget.perPerson | money(cur) }}</p></div>
+        {% if budget.perDay %}<div class="stat"><p class="stat__label">Per day</p><p class="stat__value">{{ budget.perDay | money(cur) }}</p></div>{% endif %}
+        {% if budget.limit %}
+        <div class="stat"><p class="stat__label">Your budget</p><p class="stat__value">{{ budget.limit | money(cur) }}</p></div>
+        <div class="stat {{ 'stat--good' if budget.withinBudget else 'stat--bad' }}">
+          <p class="stat__label">{{ 'Remaining' if budget.withinBudget else 'Over by' }}</p>
+          <p class="stat__value">{{ (budget.difference | abs) | money(cur) }}</p>
+        </div>
+        {% endif %}
+      </div>
+      {% if budget.limit %}
+      {% set used = (budget.total / budget.limit * 100) | round | int %}
+      <div class="meter {{ 'meter--over' if used > 100 }}" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ [used, 100] | min }}" aria-label="Budget used">
+        <span style="width: {{ [used, 100] | min }}%"></span>
+      </div>
+      <p class="small muted">{{ used }}% of your budget used.</p>
+      {% if not budget.withinBudget and editable %}
+      <div class="notice notice--warn">
+        <svg class="icon"><use href="#i-wallet"/></svg>
+        <div>
+          <p>This plan is over your budget. What each change would save (estimates):</p>
+          <div class="chip-row">
+            {% for option in budget.savings %}
+            {% set instruction = {"style": "Use " ~ option.value ~ " stays", "transport": "Travel by " ~ option.value ~ " instead", "fees": "Make it cheaper with fewer paid sights"}[option.action] %}
+            <button class="chip" type="button" data-change="{{ instruction }}">{{ option.label }} · saves {{ option.saving | money(cur) }}</button>
+            {% endfor %}
+            {% if plan.days > 1 %}<button class="chip" type="button" data-change="Remove one day">Remove one day</button>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {% endif %}
+      <div class="budget-grid">
+        <figure class="donut-figure">
+          <svg class="donut" id="budget-donut" viewBox="0 0 120 120" role="img" aria-labelledby="donut-caption"></svg>
+          <figcaption id="donut-caption" class="visually-hidden">Share of each cost in the estimated total</figcaption>
+        </figure>
+        <table class="budget-table">
+          <caption class="visually-hidden">Budget breakdown</caption>
+          <thead><tr><th scope="col">Cost</th><th scope="col" class="num">Estimate</th><th scope="col">Share</th><th scope="col">Confidence</th></tr></thead>
+          <tbody>
+          {% for c in budget.categories %}
+            {% set share = (c.amount / budget.total * 100) if budget.total else 0 %}
+            <tr data-key="{{ c.key }}">
+              <th scope="row"><span class="swatch" data-swatch="{{ loop.index0 }}"></span>{{ c.label }}
+                <span class="basis">{{ c.basis }}{% if c.source == "catalogue" %} · organiser rate data{% endif %}</span></th>
+              <td class="num">{{ c.amount | money(cur) }}</td>
+              <td><span class="bar"><span data-swatch-bg="{{ loop.index0 }}" style="width: {{ share | round(1) }}%"></span></span><span class="small muted">{{ share | round | int }}%</span></td>
+              <td><span class="confidence confidence--{{ c.confidence }}" title="{{ 'Based on organiser hotel-rate data' if c.source == 'catalogue' else 'Yatra estimate from typical rates' }}">{{ c.confidence | capitalize }}</span></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td class="num">{{ budget.total | money(cur) }}</td><td></td><td></td></tr></tfoot>
+        </table>
+      </div>
+      {% for note in budget.notes %}<p class="small muted">{{ note }}</p>{% endfor %}
+    </section>
+
+    <section id="stay-eat" class="trip-section" aria-labelledby="stay-title">
+      <h2 id="stay-title" class="display-2">Where to stay and eat</h2>
+      {% if plan.local %}
+      <p class="muted">{{ plan.local.note }}</p>
+      <h3 class="display-3">Places to stay near your sights</h3>
+      <ul class="venue-grid">
+        {% for s in plan.local.stays %}
+        <li class="venue">
+          <p class="venue__type"><svg class="icon"><use href="#i-bed-double"/></svg>{{ s.typeLabel }}{% if s.stars %} · {{ s.stars }}-star{% endif %}{% if s.fitsStyle %} · matches your stay level{% endif %}</p>
+          <h4 class="venue__name">{{ s.name }}</h4>
+          <p class="muted small">{{ s.fullAddress or s.address or "Address not listed" }}</p>
+          {% if s.reason %}<p class="small">{{ s.reason }}</p>{% endif %}
+          <p class="venue__links">
+            {% if s.website %}<a href="{{ s.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
+            <a href="{{ s.url }}" target="_blank" rel="noopener">OpenStreetMap</a>
+            <button class="text-link" type="button" data-show-on-map="{{ s.lat }},{{ s.lon }}">Show on map</button>
+          </p>
+        </li>
+        {% else %}
+        <li class="empty-inline muted">No named places to stay were found near the sights.</li>
+        {% endfor %}
+      </ul>
+      <h3 class="display-3">Places to eat, day by day</h3>
+      <div class="food-days">
+        {% for day in plan.itinerary %}
+        <div class="food-day">
+          <h4>Day {{ day.day }}</h4>
+          <ul class="plain-list">
+            {% for f in plan.local.food[day.day | string] %}
+            <li><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.name }}</a>
+              <span class="muted small">{{ f.typeLabel }}{% if f.cuisine %} · {{ f.cuisine[:2] | join(', ') }}{% endif %}{% if f.vegetarian %} · {{ f.vegetarian | lower }}{% endif %}</span>
+              {% if f.reason %}<span class="small muted"> · {{ f.reason }}</span>{% endif %}</li>
+            {% else %}
+            <li class="muted small">Nothing named nearby for this day.</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="small muted">Source: {{ plan.local.source }}{% if plan.local.fetchedAt %}, checked {{ plan.local.fetchedAt | longdate }}{% endif %}. © OpenStreetMap contributors.</p>
+      {% else %}
+      <div class="empty-state empty-state--inline">
+        <p>The map service didn't answer when this plan was made, so there are no named places to stay and eat yet.</p>
+        {% if editable %}<button class="button" type="button" id="retry-local"><svg class="icon"><use href="#i-refresh-cw"/></svg>Find places to stay and eat</button>{% endif %}
+      </div>
+      {% endif %}
+    </section>
+
+    <section id="ideas" class="trip-section" aria-labelledby="ideas-title">
+      <h2 id="ideas-title" class="display-2">More ideas</h2>
+      {% set tips = plan.recommendations | selectattr("type", "in", ["tip", "budget", "weather"]) | list %}
+      {% if tips %}
+      <ul class="tips">
+        {% for r in tips %}<li><svg class="icon"><use href="#i-info"/></svg><div><p class="tips__title">{{ r.title }}</p><p class="muted">{{ r.detail }}</p>{% if r.reason %}<p class="small">{{ r.reason }}</p>{% endif %}</div></li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% set picks = plan.recommendations | selectattr("type", "equalto", "place") | list %}
+      {% if picks %}
+      <h3 class="display-3">Recommended places not in the plan yet</h3>
+      <ul class="idea-grid">
+        {% for r in picks %}
+        <li class="idea">
+          {% if r.image %}<img src="{{ r.image | thumb(250) }}" alt="{{ r.title }}" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}
+          <div class="idea__body">
+            <p class="idea__title">{{ r.title }}</p>
+            <p class="muted small">{{ r.detail }}</p>
+            {% if r.reason %}<p class="small"><strong>Why:</strong> {{ r.reason }}</p>{% endif %}
+            {% if editable %}<button class="text-link" type="button" data-add-stop="{{ r.title }}"><svg class="icon"><use href="#i-plus"/></svg>Add to plan</button>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% set activities = plan.recommendations | selectattr("type", "equalto", "activity") | list %}
+      {% if activities %}
+      <h3 class="display-3">Things to do nearby</h3>
+      <ul class="venue-grid">
+        {% for r in activities %}
+        <li class="venue">
+          <p class="venue__type"><svg class="icon"><use href="#i-map-pin"/></svg>{{ r.detail.split(" · ")[0] }}</p>
+          <h4 class="venue__name">{{ r.title }}</h4>
+          {% if " · " in r.detail %}<p class="muted small">{{ r.detail.split(" · ", 1)[1] }}</p>{% endif %}
+          <p class="small"><strong>Why:</strong> {{ r.reason }}</p>
+          {% if r.openingHours %}<p class="small muted">Listed hours: {{ r.openingHours }}</p>{% endif %}
+          <p class="venue__links">
+            {% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ "Website" if "openstreetmap" not in r.url else "OpenStreetMap" }}</a>{% endif %}
+            {% if r.lat %}<button class="text-link" type="button" data-show-on-map="{{ r.lat }},{{ r.lon }}">Show on map</button>{% endif %}
+          </p>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="small muted">Source: OpenStreetMap. Ask the trip assistant about any of these.</p>
+      {% endif %}
+      {% set recommended = picks | map(attribute="title") | list %}
+      {% set unscheduled = unscheduled | rejectattr("name", "in", recommended) | list %}
+      {% if unscheduled %}
+      <h3 class="display-3">Other sights nearby</h3>
+      <ul class="idea-grid">
+        {% for a in unscheduled %}
+        <li class="idea">
+          {% if a.image %}<img src="{{ a.image | thumb(250) }}" alt="{{ a.name }}" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}
+          <div class="idea__body">
+            <p class="idea__title">{{ a.name }}</p>
+            <p class="muted small">{{ a.description }}{% if a.distanceKm is not none %} · {{ a.distanceKm }} km from the centre{% endif %}</p>
+            {% if editable %}<button class="text-link" type="button" data-add-stop="{{ a.name }}"><svg class="icon"><use href="#i-plus"/></svg>Add to plan</button>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% set similar = plan.recommendations | selectattr("type", "equalto", "destination") | list %}
+      {% if similar %}
+      <h3 class="display-3">Similar destinations</h3>
+      <ul class="chip-row">
+        {% for r in similar %}<li><a class="chip" href="{{ url_for('main.destination_detail', name=r.title) }}" title="{{ r.reason }}">{{ r.title }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+
+    {% if not shared_token %}
+    <section id="versions" class="trip-section" aria-labelledby="versions-title">
+      <h2 id="versions-title" class="display-2">Versions</h2>
+      <ol class="version-list" reversed>
+        {% for v in versions | reverse %}
+        <li class="version {{ 'version--current' if v.version == plan.version }}">
+          <div>
+            <p class="version__name">Version {{ v.version }}{% if v.version == latest %} <span class="tag">Latest</span>{% endif %}</p>
+            <p class="muted small">{{ v.instruction }} · {{ v.created_at | longdate }}</p>
+          </div>
+          <p class="num">{{ v.total | money(v.currency) }}</p>
+          {% if v.version != plan.version %}<a class="text-link" href="{{ url_for('main.trip_results', trip_id=plan.id, version=v.version) }}">View</a>{% else %}<span class="muted small">Viewing</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% if versions | length > 1 %}
+      <form class="compare-form" id="compare-form">
+        <label>Compare version
+          <select name="from">{% for v in versions %}<option value="{{ v.version }}" {{ 'selected' if v.version == latest - 1 }}>{{ v.version }}</option>{% endfor %}</select>
+        </label>
+        <label>with version
+          <select name="to">{% for v in versions %}<option value="{{ v.version }}" {{ 'selected' if v.version == latest }}>{{ v.version }}</option>{% endfor %}</select>
+        </label>
+        <button class="button button--ghost button--small" type="submit"><svg class="icon"><use href="#i-git-compare"/></svg>Compare</button>
+      </form>
+      <div id="compare-result" aria-live="polite"></div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <details class="trip-section agent-log">
+      <summary class="display-3">How the agents made this version</summary>
+      <ol class="activity__list">
+        {% for step in plan.agentTrace %}
+        <li class="activity__item activity__item--{{ step.status }}"><span class="activity__agent">{{ step.agent }}</span>
+          <span>{{ step.title }}</span>{% if step.detail %}<span class="muted small">{{ step.detail }}</span>{% endif %}</li>
+        {% endfor %}
+      </ol>
+    </details>
+
+    {% if not shared_token %}
+    <div class="danger-zone">
+      <button class="button button--ghost button--danger-text" type="button" id="delete-trip" data-title="{{ plan.title }}">
+        <svg class="icon"><use href="#i-trash-2"/></svg>Delete this trip</button>
+    </div>
+    {% endif %}
+  </div>
+
+  <aside class="trip-aside" aria-label="Trip at a glance">
+    <div class="glance">
+      <p class="glance__label">Estimated total</p>
+      <p class="glance__total">{{ budget.total | money(cur) }}</p>
+      <p class="muted small">{{ budget.perPerson | money(cur) }} per traveller{% if budget.limit %} · {{ ((budget.total / budget.limit) * 100) | round | int }}% of your budget{% endif %}</p>
+      <p class="glance__label">Days</p>
+      <ol class="glance__days">
+        {% for day in plan.itinerary %}
+        <li><a href="#day-{{ day.day }}"><span class="glance__day">Day {{ day.day }}</span>{{ day.title }}</a></li>
+        {% endfor %}
+      </ol>
+      <p class="muted small">Version {{ plan.version }} of {{ latest }} · {{ "AI agents with " ~ plan.mode.model if plan.mode.llm else "rule-based agents (no AI key set)" }}</p>
+    </div>
+  </aside>
+</div>
+
+{% if not shared_token %}{% include "components/assistant_panel.html" %}{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script src="{{ url_for('static', filename='js/budget.js') }}"></script>
+<script src="{{ url_for('static', filename='js/itinerary.js') }}"></script>
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% endblock %}

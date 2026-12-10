@@ -1,0 +1,44 @@
+{
+ "results": [
+  {
+   "id": 1269515,
+   "name": "Jaipur",
+   "latitude": 26.91962,
+   "longitude": 75.78781,
+   "elevation": 435.0,
+   "feature_code": "PPLA",
+   "country_code": "IN",
+   "admin1_id": 1258899,
+   "admin2_id": 1269519,
+   "admin3_id": 12680456,
+   "timezone": "Asia/Kolkata",
+   "population": 3046163,
+   "country_id": 1269750,
+   "country": "India",
+   "admin1": "Rajasthan",
+   "admin2": "Jaipur",
+   "admin3": "Jaipur"
+  },
+  {
+   "id": 1200445,
+   "name": "Jaipur",
+   "latitude": 25.01294,
+   "longitude": 92.30053,
+   "elevation": 23.0,
+   "feature_code": "PPL",
+   "country_code": "BD",
+   "admin1_id": 1477362,
+   "admin2_id": 1337189,
+   "admin3_id": 7645744,
+   "admin4_id": 11285152,
+   "timezone": "Asia/Dhaka",
+   "country_id": 1210997,
+   "country": "Bangladesh",
+   "admin1": "Sylhet Division",
+   "admin2": "Sylhet District",
+   "admin3": "Kanaighat Upazila",
+   "admin4": "Paschim Dighirpar"
+  }
+ ],
+ "generationtime_ms": 0.35727024
+}

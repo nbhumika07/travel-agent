@@ -1,0 +1,313 @@
+/* Yatra: tablet and phone layouts, reduced motion, print. */
+
+@media (max-width: 1024px) {
+  .destination-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split,
+  .split--wide,
+  .planner,
+  .progress,
+  .destination-detail {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .feature-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .budget-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .explorer__filters {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header-h: 60px;
+  }
+
+  .nav-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--charcoal);
+    cursor: pointer;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-3) 1.25rem var(--space-5);
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a:not(.button) {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav .button {
+    margin-top: var(--space-4);
+  }
+
+  .section {
+    padding-block: var(--space-7);
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__inner {
+    padding-block: 9rem var(--space-5);
+    width: min(100% - 1.5rem, var(--wrap));
+  }
+
+  .prompt-box {
+    flex-direction: column;
+  }
+
+  .prompt-box__submit {
+    align-self: stretch;
+  }
+
+  .steps,
+  .feature-list {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .destination-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .destination-card__name {
+    font-size: var(--step-1);
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-head--row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stop__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .stop__time {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .stop__travel {
+    margin-left: 0;
+  }
+
+  .place-card {
+    grid-template-columns: minmax(0, 1fr) 84px;
+  }
+
+  .place-card__image {
+    grid-column: 2;
+    grid-row: 1;
+    width: 84px;
+    height: 84px;
+    min-height: 0;
+    margin: var(--space-3) var(--space-3) 0 0;
+    border-radius: var(--radius-s);
+  }
+
+  .place-card__body {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .place-card__map {
+    margin-left: 0;
+  }
+
+  .place-card:not(:has(.place-card__image)) .place-card__body {
+    grid-column: 1 / -1;
+  }
+
+  .map {
+    height: 340px;
+  }
+
+  .budget-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .donut-figure {
+    max-width: 220px;
+    margin-inline: auto;
+  }
+
+  .budget-table th:nth-child(3),
+  .budget-table td:nth-child(3) {
+    display: none;
+  }
+
+  .venue-grid,
+  .idea-grid,
+  .food-days {
+    grid-template-columns: 1fr;
+  }
+
+  .change-box__form {
+    flex-direction: column;
+  }
+
+  .trip-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .trip-row__link {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .trip-row__total {
+    grid-column: 2;
+  }
+
+  .trip-row__actions {
+    justify-content: flex-end;
+  }
+
+  .version {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .version > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .assistant-launcher {
+    right: var(--space-3);
+    bottom: var(--space-3);
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .assistant-launcher__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .assistant-launcher .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .prompt-box textarea {
+    min-height: 6rem;
+  }
+
+  .assistant {
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: min(85vh, 640px);
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .budget-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .budget-summary .stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stat__value {
+    font-size: var(--step-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .trip-tabs,
+  .assistant-launcher,
+  .assistant,
+  .change-box,
+  .danger-zone,
+  .site-footer,
+  .map-filters,
+  .place-card__actions {
+    display: none !important;
+  }
+
+  .trip-hero {
+    background: none;
+    color: var(--charcoal);
+  }
+
+  .trip-hero__image,
+  .trip-hero::after {
+    display: none;
+  }
+}

@@ -1,0 +1,17 @@
+<button class="assistant-launcher button button--accent" type="button" aria-controls="assistant" aria-expanded="false" data-assistant-toggle>
+  <svg class="icon"><use href="#i-message-circle"/></svg><span class="assistant-launcher__label">Ask the trip assistant</span>
+</button>
+<aside class="assistant" id="assistant" aria-label="Trip assistant" hidden>
+  <header class="assistant__head">
+    <h2 class="display-3">Trip assistant</h2>
+    <button class="icon-button" type="button" data-assistant-toggle aria-label="Close the assistant"><svg class="icon"><use href="#i-x"/></svg></button>
+  </header>
+  <ol class="assistant__messages" id="assistant-messages" aria-live="polite">
+    <li class="message message--assistant">Ask about this trip (“will it rain on day 2?”, “where can we eat near Hawa Mahal?”) or change it (“add a day for shopping”).</li>
+  </ol>
+  <form class="assistant__form" id="assistant-form">
+    <label class="visually-hidden" for="assistant-input">Message</label>
+    <input id="assistant-input" maxlength="1000" autocomplete="off" placeholder="Type a question or a change" required>
+    <button class="icon-button icon-button--filled" type="submit" aria-label="Send"><svg class="icon"><use href="#i-send"/></svg></button>
+  </form>
+</aside>

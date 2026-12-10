@@ -1,0 +1,325 @@
+{
+ "hotel": [
+  {
+   "place_id": 247618822,
+   "osm_type": "node",
+   "osm_id": 957756723,
+   "lat": "26.9123920",
+   "lon": "75.7963460",
+   "category": "tourism",
+   "type": "hotel",
+   "name": "Devi Niketan Heritage Hotel",
+   "display_name": "Devi Niketan Heritage Hotel, Sardar Patel Road, Bais Godam, Jaipur, Rajasthan, India",
+   "extratags": {
+    "phone": "+91 141 2370076",
+    "website": "https://www.deviniketan.com/"
+   }
+  },
+  {
+   "place_id": 247489071,
+   "osm_type": "node",
+   "osm_id": 4486241989,
+   "lat": "26.9203714",
+   "lon": "75.8049756",
+   "category": "tourism",
+   "type": "hotel",
+   "name": "Hotel Vijeet Palace",
+   "display_name": "Hotel Vijeet Palace, Gopinath Marg, Bani Park, Jaipur, Rajasthan, India",
+   "extratags": null
+  },
+  {
+   "place_id": 247205682,
+   "osm_type": "node",
+   "osm_id": 6339283185,
+   "lat": "26.9161385",
+   "lon": "75.7959052",
+   "category": "tourism",
+   "type": "hotel",
+   "name": "Hotel Kalyan",
+   "display_name": "Hotel Kalyan, Hari Kisham Somani Marg, Bani Park, Jaipur, Rajasthan, India",
+   "extratags": {
+    "phone": "9314501591",
+    "website": "https://www.hotelkalyan.com",
+    "opening_hours": "24/7"
+   }
+  },
+  {
+   "place_id": 246441312,
+   "osm_type": "way",
+   "osm_id": 397085651,
+   "lat": "26.8972923",
+   "lon": "75.8075767",
+   "category": "tourism",
+   "type": "hotel",
+   "name": "Taj Rambagh Palace",
+   "display_name": "Taj Rambagh Palace, Sawai Mansingh Road, Adarsh Nagar, Jaipur, Rajasthan, India",
+   "extratags": {
+    "brand:wikidata": "Q1521893"
+   }
+  },
+  {
+   "place_id": 247231490,
+   "osm_type": "way",
+   "osm_id": 324625546,
+   "lat": "26.9196271",
+   "lon": "75.7947024",
+   "category": "tourism",
+   "type": "hotel",
+   "name": "Radisson City Center",
+   "display_name": "Radisson City Center, Mirza Ismail Road, Bani Park, Jaipur, Rajasthan, India",
+   "extratags": {
+    "brand:wikidata": "Q1751979"
+   }
+  },
+  {
+   "place_id": 247540202,
+   "osm_type": "node",
+   "osm_id": 5287241780,
+   "lat": "26.9027740",
+   "lon": "75.7927199",
+   "category": "tourism",
+   "type": "hotel",
+   "name": "Holiday Inn Jaipur City Centre",
+   "display_name": "Holiday Inn Jaipur City Centre, Bais Godam Flyover, Jaipur, Rajasthan, India",
+   "extratags": {
+    "operator": "Holiday Inn",
+    "brand:wikidata": "Q2717882"
+   }
+  },
+  {
+   "place_id": 247603021,
+   "osm_type": "node",
+   "osm_id": 6906334472,
+   "lat": "26.9199341",
+   "lon": "75.8049122",
+   "category": "tourism",
+   "type": "hostel",
+   "name": "Backpackers Villa",
+   "display_name": "Backpackers Villa, Sansar Chandra Road, Bani Park, Jaipur, Rajasthan, India",
+   "extratags": {
+    "guest_house": "hostel"
+   }
+  }
+ ],
+ "hostel": [
+  {
+   "place_id": 243718082,
+   "osm_type": "node",
+   "osm_id": 4030823290,
+   "lat": "26.8973606",
+   "lon": "75.8174117",
+   "category": "tourism",
+   "type": "hostel",
+   "name": "Pink Turban Hostel",
+   "display_name": "Pink Turban Hostel, Moti Doongri Road, Adarsh Nagar, Jaipur, Rajasthan, India",
+   "extratags": null
+  },
+  {
+   "place_id": 246856913,
+   "osm_type": "node",
+   "osm_id": 13392834001,
+   "lat": "26.9283054",
+   "lon": "75.8276042",
+   "category": "tourism",
+   "type": "hostel",
+   "name": "Madpackers hostel",
+   "display_name": "Madpackers hostel, Amer Road, Ramganj, Jaipur, Rajasthan, India",
+   "extratags": null
+  },
+  {
+   "place_id": 243722866,
+   "osm_type": "node",
+   "osm_id": 13392838201,
+   "lat": "26.9232871",
+   "lon": "75.7918806",
+   "category": "tourism",
+   "type": "hostel",
+   "name": "Joey's Hostel",
+   "display_name": "Joey's Hostel, Mirza Ismael Road, Bani Park, Jaipur, Rajasthan, India",
+   "extratags": {
+    "phone": "+918949077248",
+    "website": "https://www.joeyshostel.com"
+   }
+  },
+  {
+   "place_id": 246253813,
+   "osm_type": "node",
+   "osm_id": 7153511253,
+   "lat": "26.9190838",
+   "lon": "75.8049219",
+   "category": "tourism",
+   "type": "hostel",
+   "name": "Horn Ok Please Hostel Jaipur",
+   "display_name": "Horn Ok Please Hostel Jaipur, 1, Gopinath Marg, Bani Park, Jaipur, Rajasthan, India",
+   "extratags": {
+    "phone": "+91 7852887232",
+    "website": "https://www.hophosteljaipur.com"
+   }
+  },
+  {
+   "place_id": 243723887,
+   "osm_type": "node",
+   "osm_id": 10904714963,
+   "lat": "26.9138505",
+   "lon": "75.8101234",
+   "category": "tourism",
+   "type": "hostel",
+   "name": "Girls hostel",
+   "display_name": "Girls hostel, Ashok Marg, Adarsh Nagar, Jaipur, Rajasthan, India",
+   "extratags": null
+  },
+  {
+   "place_id": 246789680,
+   "osm_type": "node",
+   "osm_id": 10904758163,
+   "lat": "26.9115210",
+   "lon": "75.8132079",
+   "category": "tourism",
+   "type": "hostel",
+   "name": "",
+   "display_name": "Ashok Marg, Adarsh Nagar, Jaipur, Rajasthan, India",
+   "extratags": null
+  }
+ ],
+ "guest house": [],
+ "restaurant": [
+  {
+   "place_id": 243706056,
+   "osm_type": "node",
+   "osm_id": 2583229954,
+   "lat": "26.9168711",
+   "lon": "75.8201955",
+   "category": "amenity",
+   "type": "restaurant",
+   "name": "Ganesh Restaurant",
+   "display_name": "Ganesh Restaurant, Nehru Bazaar, Ramganj, Jaipur, Rajasthan, India",
+   "extratags": null
+  },
+  {
+   "place_id": 246327562,
+   "osm_type": "node",
+   "osm_id": 4579745989,
+   "lat": "26.9163329",
+   "lon": "75.7956078",
+   "category": "amenity",
+   "type": "restaurant",
+   "name": "Peacock rooftop restaurant",
+   "display_name": "Peacock rooftop restaurant, Hari Kisham Somani Marg, Bani Park, Jaipur, Rajasthan, India",
+   "extratags": {
+    "cuisine": "chinese;indian;italian",
+    "opening_hours": "Mo-Su 07:30-23:30"
+   }
+  },
+  {
+   "place_id": 246869410,
+   "osm_type": "node",
+   "osm_id": 4466075493,
+   "lat": "26.9270367",
+   "lon": "75.8281377",
+   "category": "amenity",
+   "type": "restaurant",
+   "name": "Kailash Restaurant",
+   "display_name": "Kailash Restaurant, Amer Road, Ramganj, Jaipur, Rajasthan, India",
+   "extratags": {
+    "cuisine": "indian"
+   }
+  },
+  {
+   "place_id": 243763229,
+   "osm_type": "node",
+   "osm_id": 6262869885,
+   "lat": "26.9263484",
+   "lon": "75.8276354",
+   "category": "amenity",
+   "type": "restaurant",
+   "name": "Marky Momos",
+   "display_name": "Marky Momos, 97, Amer Road, Ramganj, Jaipur, Rajasthan, India",
+   "extratags": {
+    "phone": "+919783640555",
+    "cuisine": "chinese",
+    "website": "https://www.markymomos.in/"
+   }
+  },
+  {
+   "place_id": 243708549,
+   "osm_type": "node",
+   "osm_id": 13335517501,
+   "lat": "26.9245268",
+   "lon": "75.8158137",
+   "category": "amenity",
+   "type": "restaurant",
+   "name": "The Akky South Indian",
+   "display_name": "The Akky South Indian, Baba Harish Chandra Marg, Ramganj, Jaipur, Rajasthan, India",
+   "extratags": null
+  },
+  {
+   "place_id": 244429614,
+   "osm_type": "node",
+   "osm_id": 10561385109,
+   "lat": "26.9221585",
+   "lon": "75.8300509",
+   "category": "amenity",
+   "type": "restaurant",
+   "name": "Kabul Chicken Sajji",
+   "display_name": "Kabul Chicken Sajji, Ramganj Bazaar, Ramganj, Jaipur, Rajasthan, India",
+   "extratags": null
+  },
+  {
+   "place_id": 243736873,
+   "osm_type": "node",
+   "osm_id": 12376556609,
+   "lat": "26.9219484",
+   "lon": "75.7974906",
+   "category": "amenity",
+   "type": "restaurant",
+   "name": "",
+   "display_name": "Station Road, Bani Park, Jaipur, Rajasthan, India",
+   "extratags": null
+  }
+ ],
+ "cafe": [
+  {
+   "place_id": 247005524,
+   "osm_type": "node",
+   "osm_id": 11693090731,
+   "lat": "26.9226330",
+   "lon": "75.8278390",
+   "category": "amenity",
+   "type": "cafe",
+   "name": "tattoo cafe",
+   "display_name": "tattoo cafe, Ramganj Bazaar, Ramganj, Jaipur, Rajasthan, India",
+   "extratags": null
+  },
+  {
+   "place_id": 246059313,
+   "osm_type": "node",
+   "osm_id": 7232291585,
+   "lat": "26.9132795",
+   "lon": "75.7940823",
+   "category": "amenity",
+   "type": "cafe",
+   "name": "Charis cafe",
+   "display_name": "Charis cafe, Mission Compound Road, Bais Godam, Jaipur, Rajasthan, India",
+   "extratags": {
+    "cuisine": "breakfast;indian",
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "diet:vegetarian": "yes"
+   }
+  },
+  {
+   "place_id": 424471893,
+   "osm_type": "node",
+   "osm_id": 14055707084,
+   "lat": "26.9184980",
+   "lon": "75.8072435",
+   "category": "amenity",
+   "type": "cafe",
+   "name": "Cafe Coffee Day",
+   "display_name": "Cafe Coffee Day, Gopinath Marg, Bani Park, Jaipur, Rajasthan, India",
+   "extratags": {
+    "cuisine": "coffee_shop",
+    "brand:wikidata": "Q5017235"
+   }
+  }
+ ]
+}

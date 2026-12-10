@@ -1,0 +1,1407 @@
+{
+ "_about": "60 destinations from the organiser's APS-01 catalogue (frontend/src/mocks). hotelRates are nightly room-rate percentiles (25th/50th/85th) computed from the catalogue's 2026 inventory; tags are curated. lat/lon are verified Wikipedia coordinates (Goa uses Panaji; Bali uses Ubud; Wayanad uses Kalpetta); searchCentres add attraction searches for sights outside the centre.",
+ "destinations": [
+  {
+   "name": "Jaipur",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Jaipur",
+   "tags": [
+    "heritage",
+    "culture",
+    "shopping",
+    "food"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 450,
+    "budget": 3591.5,
+    "mid": 5027.18,
+    "luxury": 7678.59
+   },
+   "lat": 26.915,
+   "lon": 75.82,
+   "region": "Rajasthan",
+   "timezone": "Asia/Kolkata",
+   "aka": [],
+   "searchCentres": [
+    {
+     "name": "Amer",
+     "lat": 26.9855,
+     "lon": 75.8513
+    }
+   ]
+  },
+  {
+   "name": "Udaipur",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Udaipur",
+   "tags": [
+    "heritage",
+    "culture",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 630,
+    "budget": 2561.54,
+    "mid": 3450.1,
+    "luxury": 6914.87
+   },
+   "lat": 24.58,
+   "lon": 73.68,
+   "region": "Rajasthan",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Jodhpur",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Jodhpur",
+   "tags": [
+    "heritage",
+    "culture",
+    "food"
+   ],
+   "lat": 26.28,
+   "lon": 73.02,
+   "region": "Rajasthan",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Jaisalmer",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Jaisalmer",
+   "tags": [
+    "heritage",
+    "adventure",
+    "culture"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 720,
+    "budget": 4823.59,
+    "mid": 6553.51,
+    "luxury": 9937.63
+   },
+   "lat": 26.913,
+   "lon": 70.915,
+   "region": "Rajasthan",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Agra",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Agra",
+   "tags": [
+    "heritage",
+    "culture"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 720,
+    "budget": 4939.83,
+    "mid": 7317.49,
+    "luxury": 22513.57
+   },
+   "lat": 27.18,
+   "lon": 78.02,
+   "region": "Uttar Pradesh",
+   "timezone": "Asia/Kolkata",
+   "aka": [],
+   "searchCentres": [
+    {
+     "name": "Fatehpur Sikri",
+     "lat": 27.0945,
+     "lon": 77.6679
+    }
+   ]
+  },
+  {
+   "name": "Varanasi",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Varanasi",
+   "tags": [
+    "spiritual",
+    "culture",
+    "heritage",
+    "food"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 720,
+    "budget": 5125.31,
+    "mid": 7773.55,
+    "luxury": 17232.91
+   },
+   "lat": 25.31888889,
+   "lon": 83.01277778,
+   "region": "Uttar Pradesh",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Banaras",
+    "Benares",
+    "Kashi"
+   ]
+  },
+  {
+   "name": "Lucknow",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Lucknow",
+   "tags": [
+    "food",
+    "heritage",
+    "culture"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 720,
+    "budget": 2859.59,
+    "mid": 3803.66,
+    "luxury": 7211.74
+   },
+   "lat": 26.85,
+   "lon": 80.95,
+   "region": "Uttar Pradesh",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "New Delhi",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "New Delhi",
+   "tags": [
+    "heritage",
+    "culture",
+    "food",
+    "shopping",
+    "nightlife"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 450,
+    "budget": 7459.66,
+    "mid": 9632.01,
+    "luxury": 19731.39
+   },
+   "lat": 28.6139,
+   "lon": 77.2089,
+   "region": "Delhi",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Delhi"
+   ]
+  },
+  {
+   "name": "Amritsar",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Amritsar",
+   "tags": [
+    "spiritual",
+    "food",
+    "heritage"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 180,
+    "budget": 2541.4,
+    "mid": 3844.36,
+    "luxury": 6104.8
+   },
+   "lat": 31.64,
+   "lon": 74.86,
+   "region": "Punjab",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Shimla",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Shimla",
+   "tags": [
+    "mountains",
+    "nature",
+    "relaxation"
+   ],
+   "lat": 31.10333333,
+   "lon": 77.17222222,
+   "region": "Himachal Pradesh",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Manali",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Manali, Himachal Pradesh",
+   "tags": [
+    "mountains",
+    "adventure",
+    "nature"
+   ],
+   "lat": 32.243177,
+   "lon": 77.189246,
+   "region": "Himachal Pradesh",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Rishikesh",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Rishikesh",
+   "tags": [
+    "spiritual",
+    "adventure",
+    "nature"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 270,
+    "budget": 7505.35,
+    "mid": 8991.35,
+    "luxury": 11683.29
+   },
+   "lat": 30.10833333,
+   "lon": 78.29722222,
+   "region": "Uttarakhand",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Nainital",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Nainital",
+   "tags": [
+    "mountains",
+    "nature",
+    "relaxation"
+   ],
+   "lat": 29.39194444,
+   "lon": 79.45416667,
+   "region": "Uttarakhand",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Leh",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Leh",
+   "tags": [
+    "mountains",
+    "adventure",
+    "spiritual"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 180,
+    "budget": 2957.43,
+    "mid": 8940.09,
+    "luxury": 18606.32
+   },
+   "lat": 34.15286722,
+   "lon": 77.57726167,
+   "region": "Ladakh",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Ladakh"
+   ]
+  },
+  {
+   "name": "Srinagar",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Srinagar",
+   "tags": [
+    "nature",
+    "mountains",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 270,
+    "budget": 6430.7,
+    "mid": 8037.91,
+    "luxury": 35670.32
+   },
+   "lat": 34.09,
+   "lon": 74.79,
+   "region": "Jammu and Kashmir",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Mumbai",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Mumbai",
+   "tags": [
+    "food",
+    "nightlife",
+    "culture",
+    "shopping"
+   ],
+   "lat": 19.07611111,
+   "lon": 72.8775,
+   "region": "Maharashtra",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Bombay"
+   ]
+  },
+  {
+   "name": "Pune",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Pune",
+   "tags": [
+    "culture",
+    "food",
+    "heritage"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 90,
+    "budget": 2436.59,
+    "mid": 2685.38,
+    "luxury": 3220.21
+   },
+   "lat": 18.52111111,
+   "lon": 73.85527778,
+   "region": "Maharashtra",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Aurangabad",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Chhatrapati Sambhajinagar",
+   "tags": [
+    "heritage",
+    "culture"
+   ],
+   "lat": 19.88,
+   "lon": 75.32,
+   "region": "Maharashtra",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Chhatrapati Sambhajinagar"
+   ]
+  },
+  {
+   "name": "Ahmedabad",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Ahmedabad",
+   "tags": [
+    "heritage",
+    "food",
+    "culture"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 180,
+    "budget": 7653.95,
+    "mid": 20813.99,
+    "luxury": 41964.98
+   },
+   "lat": 23.0225,
+   "lon": 72.57138889,
+   "region": "Gujarat",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Bhuj",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Bhuj",
+   "tags": [
+    "culture",
+    "heritage",
+    "nature"
+   ],
+   "lat": 23.25,
+   "lon": 69.67,
+   "region": "Gujarat",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Goa",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Goa",
+   "tags": [
+    "beaches",
+    "nightlife",
+    "food",
+    "relaxation"
+   ],
+   "lat": 15.49888889,
+   "lon": 73.82777778,
+   "region": "Goa",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Panaji",
+    "Panjim"
+   ],
+   "searchCentres": [
+    {
+     "name": "Calangute",
+     "lat": 15.5439,
+     "lon": 73.7553
+    },
+    {
+     "name": "Old Goa",
+     "lat": 15.5009,
+     "lon": 73.9116
+    }
+   ]
+  },
+  {
+   "name": "Bengaluru",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Bengaluru",
+   "tags": [
+    "nightlife",
+    "food",
+    "nature",
+    "shopping"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 90,
+    "budget": 8466.15,
+    "mid": 9394.58,
+    "luxury": 11073.76
+   },
+   "lat": 12.97888889,
+   "lon": 77.59166667,
+   "region": "Karnataka",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Bangalore"
+   ]
+  },
+  {
+   "name": "Mysuru",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Mysuru",
+   "tags": [
+    "heritage",
+    "culture",
+    "spiritual"
+   ],
+   "lat": 12.30861111,
+   "lon": 76.65305556,
+   "region": "Karnataka",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Mysore"
+   ]
+  },
+  {
+   "name": "Hampi",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Hampi",
+   "tags": [
+    "heritage",
+    "adventure",
+    "culture"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 180,
+    "budget": 1916.52,
+    "mid": 2122.1,
+    "luxury": 2568.81
+   },
+   "lat": 15.33444444,
+   "lon": 76.46222222,
+   "region": "Karnataka",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Gokarna",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Gokarna, Karnataka",
+   "tags": [
+    "beaches",
+    "spiritual",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 90,
+    "budget": 18137.26,
+    "mid": 19728.29,
+    "luxury": 23115.9
+   },
+   "lat": 14.55,
+   "lon": 74.31667,
+   "region": "Karnataka",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Chennai",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Chennai",
+   "tags": [
+    "culture",
+    "beaches",
+    "food",
+    "heritage"
+   ],
+   "lat": 13.0825,
+   "lon": 80.275,
+   "region": "Tamil Nadu",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Madras"
+   ]
+  },
+  {
+   "name": "Madurai",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Madurai",
+   "tags": [
+    "spiritual",
+    "heritage",
+    "culture"
+   ],
+   "lat": 9.9252,
+   "lon": 78.1198,
+   "region": "Tamil Nadu",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Ooty",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Ooty",
+   "tags": [
+    "mountains",
+    "nature",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 180,
+    "budget": 7196.26,
+    "mid": 19876.55,
+    "luxury": 41659.54
+   },
+   "lat": 11.41,
+   "lon": 76.7,
+   "region": "Tamil Nadu",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Udhagamandalam"
+   ]
+  },
+  {
+   "name": "Pondicherry",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Pondicherry",
+   "tags": [
+    "beaches",
+    "culture",
+    "food",
+    "relaxation"
+   ],
+   "lat": 11.93401361,
+   "lon": 79.82902833,
+   "region": "Puducherry",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Puducherry",
+    "Pondy"
+   ]
+  },
+  {
+   "name": "Thanjavur",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Thanjavur",
+   "tags": [
+    "heritage",
+    "spiritual",
+    "culture"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 180,
+    "budget": 2076.46,
+    "mid": 3015.02,
+    "luxury": 4448.32
+   },
+   "lat": 10.78694444,
+   "lon": 79.13777778,
+   "region": "Tamil Nadu",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Kochi",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Kochi",
+   "tags": [
+    "heritage",
+    "culture",
+    "food"
+   ],
+   "lat": 9.93119444,
+   "lon": 76.26730556,
+   "region": "Kerala",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Cochin"
+   ]
+  },
+  {
+   "name": "Alleppey",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Alappuzha",
+   "tags": [
+    "nature",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 90,
+    "budget": 8407.96,
+    "mid": 9574.38,
+    "luxury": 11128.27
+   },
+   "lat": 9.49,
+   "lon": 76.33,
+   "region": "Kerala",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Alappuzha"
+   ]
+  },
+  {
+   "name": "Munnar",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Munnar",
+   "tags": [
+    "mountains",
+    "nature",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 180,
+    "budget": 3412.54,
+    "mid": 8552.01,
+    "luxury": 16889.07
+   },
+   "lat": 10.08916667,
+   "lon": 77.05972222,
+   "region": "Kerala",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Thiruvananthapuram",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Thiruvananthapuram",
+   "tags": [
+    "beaches",
+    "spiritual",
+    "culture"
+   ],
+   "lat": 8.52411111,
+   "lon": 76.93661111,
+   "region": "Kerala",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Trivandrum"
+   ]
+  },
+  {
+   "name": "Wayanad",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Wayanad district",
+   "tags": [
+    "nature",
+    "wildlife",
+    "adventure"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 270,
+    "budget": 5820.02,
+    "mid": 11668.51,
+    "luxury": 14582.93
+   },
+   "lat": 11.6085,
+   "lon": 76.0827,
+   "region": "Kerala",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Hyderabad",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Hyderabad",
+   "tags": [
+    "heritage",
+    "food",
+    "shopping"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 90,
+    "budget": 2864.99,
+    "mid": 3286.26,
+    "luxury": 3866.97
+   },
+   "lat": 17.36166667,
+   "lon": 78.47472222,
+   "region": "Telangana",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Visakhapatnam",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Visakhapatnam",
+   "tags": [
+    "beaches",
+    "nature"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 90,
+    "budget": 7039.29,
+    "mid": 7481.26,
+    "luxury": 8525.85
+   },
+   "lat": 17.69388889,
+   "lon": 83.29222222,
+   "region": "Andhra Pradesh",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Vizag"
+   ]
+  },
+  {
+   "name": "Tirupati",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Tirupati",
+   "tags": [
+    "spiritual"
+   ],
+   "lat": 13.6355,
+   "lon": 79.4236,
+   "region": "Andhra Pradesh",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Kolkata",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Kolkata",
+   "tags": [
+    "culture",
+    "food",
+    "heritage"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 450,
+    "budget": 8152.78,
+    "mid": 9984.35,
+    "luxury": 15799.99
+   },
+   "lat": 22.5675,
+   "lon": 88.37,
+   "region": "West Bengal",
+   "timezone": "Asia/Kolkata",
+   "aka": [
+    "Calcutta"
+   ]
+  },
+  {
+   "name": "Darjeeling",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Darjeeling",
+   "tags": [
+    "mountains",
+    "nature",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 360,
+    "budget": 3593.92,
+    "mid": 5802.24,
+    "luxury": 7386.03
+   },
+   "lat": 27.0375,
+   "lon": 88.26305556,
+   "region": "West Bengal",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Puri",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Puri (city)",
+   "tags": [
+    "spiritual",
+    "beaches"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 270,
+    "budget": 17047.23,
+    "mid": 20597.57,
+    "luxury": 28770.61
+   },
+   "lat": 19.81055556,
+   "lon": 85.83138889,
+   "region": "Odisha",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Bhubaneswar",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Bhubaneswar",
+   "tags": [
+    "heritage",
+    "spiritual",
+    "culture"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 90,
+    "budget": 7515.53,
+    "mid": 8178.1,
+    "luxury": 9752.37
+   },
+   "lat": 20.27,
+   "lon": 85.84,
+   "region": "Odisha",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Guwahati",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Guwahati",
+   "tags": [
+    "spiritual",
+    "nature",
+    "wildlife"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 90,
+    "budget": 8346.75,
+    "mid": 9060.83,
+    "luxury": 10707.24
+   },
+   "lat": 26.17222222,
+   "lon": 91.74583333,
+   "region": "Assam",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Shillong",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Shillong",
+   "tags": [
+    "nature",
+    "mountains",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 90,
+    "budget": 6968.03,
+    "mid": 7755.22,
+    "luxury": 9180.11
+   },
+   "lat": 25.58222222,
+   "lon": 91.89444444,
+   "region": "Meghalaya",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Gangtok",
+   "country": "India",
+   "countryCode": "IN",
+   "currency": "INR",
+   "wikiTitle": "Gangtok",
+   "tags": [
+    "mountains",
+    "spiritual",
+    "nature"
+   ],
+   "hotelRates": {
+    "currency": "INR",
+    "samples": 180,
+    "budget": 1650.42,
+    "mid": 1821.47,
+    "luxury": 2131.75
+   },
+   "lat": 27.33,
+   "lon": 88.62,
+   "region": "Sikkim",
+   "timezone": "Asia/Kolkata",
+   "aka": []
+  },
+  {
+   "name": "Colombo",
+   "country": "Sri Lanka",
+   "countryCode": "LK",
+   "currency": "LKR",
+   "wikiTitle": "Colombo",
+   "tags": [
+    "beaches",
+    "food",
+    "culture",
+    "shopping"
+   ],
+   "hotelRates": {
+    "currency": "LKR",
+    "samples": 180,
+    "budget": 4763.09,
+    "mid": 5215.06,
+    "luxury": 6053.58
+   },
+   "lat": 6.93444444,
+   "lon": 79.84277778,
+   "region": "Western Province",
+   "timezone": "Asia/Colombo",
+   "aka": []
+  },
+  {
+   "name": "Kandy",
+   "country": "Sri Lanka",
+   "countryCode": "LK",
+   "currency": "LKR",
+   "wikiTitle": "Kandy",
+   "tags": [
+    "spiritual",
+    "heritage",
+    "nature"
+   ],
+   "lat": 7.2931,
+   "lon": 80.635,
+   "region": "Central Province",
+   "timezone": "Asia/Colombo",
+   "aka": []
+  },
+  {
+   "name": "Kathmandu",
+   "country": "Nepal",
+   "countryCode": "NP",
+   "currency": "NPR",
+   "wikiTitle": "Kathmandu",
+   "tags": [
+    "heritage",
+    "spiritual",
+    "culture"
+   ],
+   "hotelRates": {
+    "currency": "NPR",
+    "samples": 270,
+    "budget": 6738.5,
+    "mid": 7742.1,
+    "luxury": 9528.03
+   },
+   "lat": 27.71,
+   "lon": 85.32,
+   "region": "Bagmati",
+   "timezone": "Asia/Kathmandu",
+   "aka": []
+  },
+  {
+   "name": "Pokhara",
+   "country": "Nepal",
+   "countryCode": "NP",
+   "currency": "NPR",
+   "wikiTitle": "Pokhara",
+   "tags": [
+    "mountains",
+    "adventure",
+    "nature",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "NPR",
+    "samples": 90,
+    "budget": 6144.85,
+    "mid": 6937.26,
+    "luxury": 8128.98
+   },
+   "lat": 28.20833333,
+   "lon": 83.98888889,
+   "region": "Gandaki",
+   "timezone": "Asia/Kathmandu",
+   "aka": []
+  },
+  {
+   "name": "Thimphu",
+   "country": "Bhutan",
+   "countryCode": "BT",
+   "currency": "BTN",
+   "wikiTitle": "Thimphu",
+   "tags": [
+    "spiritual",
+    "mountains",
+    "culture"
+   ],
+   "lat": 27.47222222,
+   "lon": 89.63611111,
+   "region": "Thimphu",
+   "timezone": "Asia/Thimphu",
+   "aka": []
+  },
+  {
+   "name": "Male",
+   "country": "Maldives",
+   "countryCode": "MV",
+   "currency": "MVR",
+   "wikiTitle": "Malé",
+   "tags": [
+    "beaches",
+    "relaxation",
+    "adventure"
+   ],
+   "hotelRates": {
+    "currency": "MVR",
+    "samples": 180,
+    "budget": 2205.29,
+    "mid": 6619.12,
+    "luxury": 13953.1
+   },
+   "lat": 4.17527778,
+   "lon": 73.50888889,
+   "region": "Malé",
+   "timezone": "Indian/Maldives",
+   "aka": [
+    "Malé",
+    "Maldives"
+   ]
+  },
+  {
+   "name": "Dubai",
+   "country": "United Arab Emirates",
+   "countryCode": "AE",
+   "currency": "AED",
+   "wikiTitle": "Dubai",
+   "tags": [
+    "shopping",
+    "nightlife",
+    "adventure",
+    "food"
+   ],
+   "hotelRates": {
+    "currency": "AED",
+    "samples": 270,
+    "budget": 6310.74,
+    "mid": 9135.06,
+    "luxury": 20459.95
+   },
+   "lat": 25.20472222,
+   "lon": 55.27083333,
+   "region": "Dubai",
+   "timezone": "Asia/Dubai",
+   "aka": []
+  },
+  {
+   "name": "Abu Dhabi",
+   "country": "United Arab Emirates",
+   "countryCode": "AE",
+   "currency": "AED",
+   "wikiTitle": "Abu Dhabi",
+   "tags": [
+    "culture",
+    "heritage",
+    "shopping"
+   ],
+   "hotelRates": {
+    "currency": "AED",
+    "samples": 90,
+    "budget": 1750.64,
+    "mid": 1942.51,
+    "luxury": 2277.25
+   },
+   "lat": 24.46666667,
+   "lon": 54.36666667,
+   "region": "Abu Dhabi",
+   "timezone": "Asia/Dubai",
+   "aka": []
+  },
+  {
+   "name": "Doha",
+   "country": "Qatar",
+   "countryCode": "QA",
+   "currency": "QAR",
+   "wikiTitle": "Doha",
+   "tags": [
+    "culture",
+    "shopping",
+    "heritage"
+   ],
+   "hotelRates": {
+    "currency": "QAR",
+    "samples": 90,
+    "budget": 3449.45,
+    "mid": 3796.01,
+    "luxury": 4571.29
+   },
+   "lat": 25.28666667,
+   "lon": 51.53333333,
+   "region": "Doha",
+   "timezone": "Asia/Qatar",
+   "aka": []
+  },
+  {
+   "name": "Singapore",
+   "country": "Singapore",
+   "countryCode": "SG",
+   "currency": "SGD",
+   "wikiTitle": "Singapore",
+   "tags": [
+    "food",
+    "nightlife",
+    "shopping",
+    "nature"
+   ],
+   "hotelRates": {
+    "currency": "SGD",
+    "samples": 90,
+    "budget": 12406.24,
+    "mid": 13567.12,
+    "luxury": 15948.4
+   },
+   "lat": 1.28333333,
+   "lon": 103.83333333,
+   "region": "",
+   "timezone": "Asia/Singapore",
+   "aka": []
+  },
+  {
+   "name": "Bangkok",
+   "country": "Thailand",
+   "countryCode": "TH",
+   "currency": "THB",
+   "wikiTitle": "Bangkok",
+   "tags": [
+    "food",
+    "nightlife",
+    "spiritual",
+    "shopping"
+   ],
+   "hotelRates": {
+    "currency": "THB",
+    "samples": 180,
+    "budget": 3015.75,
+    "mid": 4867.91,
+    "luxury": 7901.07
+   },
+   "lat": 13.7525,
+   "lon": 100.49416667,
+   "region": "Bangkok",
+   "timezone": "Asia/Bangkok",
+   "aka": []
+  },
+  {
+   "name": "Kuala Lumpur",
+   "country": "Malaysia",
+   "countryCode": "MY",
+   "currency": "MYR",
+   "wikiTitle": "Kuala Lumpur",
+   "tags": [
+    "food",
+    "shopping",
+    "culture"
+   ],
+   "hotelRates": {
+    "currency": "MYR",
+    "samples": 90,
+    "budget": 6324.74,
+    "mid": 6876.93,
+    "luxury": 7787.33
+   },
+   "lat": 3.14777778,
+   "lon": 101.69527778,
+   "region": "Federal Territory",
+   "timezone": "Asia/Kuala_Lumpur",
+   "aka": []
+  },
+  {
+   "name": "Bali",
+   "country": "Indonesia",
+   "countryCode": "ID",
+   "currency": "IDR",
+   "wikiTitle": "Bali",
+   "tags": [
+    "beaches",
+    "spiritual",
+    "nature",
+    "relaxation"
+   ],
+   "hotelRates": {
+    "currency": "IDR",
+    "samples": 90,
+    "budget": 7253.36,
+    "mid": 8039.02,
+    "luxury": 9298.03
+   },
+   "lat": -8.5069,
+   "lon": 115.2625,
+   "region": "Bali",
+   "timezone": "Asia/Makassar",
+   "aka": [],
+   "searchCentres": [
+    {
+     "name": "Seminyak",
+     "lat": -8.6913,
+     "lon": 115.1682
+    }
+   ]
+  },
+  {
+   "name": "Kyoto",
+   "country": "Japan",
+   "countryCode": "JP",
+   "currency": "JPY",
+   "wikiTitle": "Kyoto",
+   "tags": [
+    "heritage",
+    "spiritual",
+    "culture",
+    "food"
+   ],
+   "hotelRates": {
+    "currency": "JPY",
+    "samples": 180,
+    "budget": 4372.68,
+    "mid": 7433.94,
+    "luxury": 12366.09
+   },
+   "lat": 35.01161,
+   "lon": 135.76811,
+   "region": "Kyoto Prefecture",
+   "timezone": "Asia/Tokyo",
+   "aka": []
+  },
+  {
+   "name": "Zurich",
+   "country": "Switzerland",
+   "countryCode": "CH",
+   "currency": "CHF",
+   "wikiTitle": "Zurich",
+   "tags": [
+    "culture",
+    "nature",
+    "shopping"
+   ],
+   "hotelRates": {
+    "currency": "CHF",
+    "samples": 180,
+    "budget": 3093.64,
+    "mid": 10897.97,
+    "luxury": 22816.92
+   },
+   "lat": 47.37444444,
+   "lon": 8.54111111,
+   "region": "Canton of Zurich",
+   "timezone": "Europe/Zurich",
+   "aka": []
+  }
+ ]
+}

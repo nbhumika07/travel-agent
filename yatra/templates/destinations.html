@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Destinations · Yatra{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1 class="display-2">Destinations</h1>
+  <p class="lead muted">Sixty places Yatra knows well, with checked locations and typical hotel rates. You can also plan a trip to anywhere else by name.</p>
+</section>
+<section class="wrap explorer" data-favorites='{{ favorites | tojson }}'>
+  <form class="explorer__filters" id="explorer-filters" role="search">
+    <div class="field">
+      <label for="explorer-search">Search</label>
+      <div class="input-icon"><svg class="icon"><use href="#i-search"/></svg>
+        <input id="explorer-search" type="search" name="q" placeholder="City, state or another name (Bombay, Pink City)" autocomplete="off"></div>
+    </div>
+    <fieldset class="field">
+      <legend>Interests</legend>
+      <div class="chip-set">
+        {% for interest in interests %}
+        <label class="chip chip--toggle"><input type="checkbox" name="interests" value="{{ interest }}" {{ 'checked' if interest == selected }}><span>{{ interest | capitalize }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <label class="switch"><input type="checkbox" name="favorites" id="only-favorites"><span>Only my favourites</span></label>
+  </form>
+  <p class="muted small" id="explorer-count" role="status"></p>
+  <ul class="destination-grid destination-grid--explorer" id="explorer-grid" aria-busy="true">
+    {% for _ in range(8) %}<li class="skeleton skeleton--card" aria-hidden="true"></li>{% endfor %}
+  </ul>
+  <div class="empty-state" id="explorer-empty" hidden>
+    <p>No destinations match. Try fewer interests, or plan a trip to that place by name.</p>
+    <a class="button" href="{{ url_for('main.planner') }}" id="explorer-plan-anyway">Plan a trip</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/destinations.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,184 @@
+{
+ "Coorg": {
+  "batchcomplete": true,
+  "query": {
+   "pages": [
+    {
+     "pageid": 1000,
+     "ns": 0,
+     "title": "Kodagu district",
+     "index": 1,
+     "description": "District of Karnataka in India",
+     "coordinates": [
+      {
+       "lat": 12.42,
+       "lon": 75.74,
+       "primary": true,
+       "globe": "earth"
+      }
+     ]
+    },
+    {
+     "pageid": 1001,
+     "ns": 0,
+     "title": "Coorg Province",
+     "index": 2,
+     "description": "Province of British India"
+    }
+   ]
+  }
+ },
+ "Kasol": {
+  "batchcomplete": true,
+  "query": {
+   "pages": [
+    {
+     "pageid": 1000,
+     "ns": 0,
+     "title": "Kasol",
+     "index": 1,
+     "description": "Hill Station in Himachal Pradesh, India"
+    },
+    {
+     "pageid": 1001,
+     "ns": 0,
+     "title": "Parvati Valley",
+     "index": 2,
+     "description": "Valley in Himachal Pradesh, India",
+     "coordinates": [
+      {
+       "lat": 31.99,
+       "lon": 77.48,
+       "primary": true,
+       "globe": "earth"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "Lonavala": {
+  "batchcomplete": true,
+  "query": {
+   "pages": [
+    {
+     "pageid": 1000,
+     "ns": 0,
+     "title": "Lonavala",
+     "index": 1,
+     "description": "Hill station in Maharashtra, India",
+     "coordinates": [
+      {
+       "lat": 18.75,
+       "lon": 73.41,
+       "primary": true,
+       "globe": "earth"
+      }
+     ]
+    },
+    {
+     "pageid": 1001,
+     "ns": 0,
+     "title": "Lonavala railway station",
+     "index": 2,
+     "description": "Railway Station in Maharashtra, India"
+    }
+   ]
+  }
+ },
+ "Kerala": {
+  "batchcomplete": true,
+  "query": {
+   "pages": [
+    {
+     "pageid": 1000,
+     "ns": 0,
+     "title": "Kerala",
+     "index": 1,
+     "description": "State in southwestern India",
+     "coordinates": [
+      {
+       "lat": 10,
+       "lon": 76.3,
+       "primary": true,
+       "globe": "earth"
+      }
+     ]
+    },
+    {
+     "pageid": 1001,
+     "ns": 0,
+     "title": "The Kerala Story",
+     "index": 2,
+     "description": "2023 Indian Hindi language film"
+    }
+   ]
+  }
+ },
+ "Mount Abu": {
+  "batchcomplete": true,
+  "query": {
+   "pages": [
+    {
+     "pageid": 1000,
+     "ns": 0,
+     "title": "Abu Raj",
+     "index": 1,
+     "description": "Hill station in Rajasthan, India",
+     "coordinates": [
+      {
+       "lat": 24.59,
+       "lon": 72.71,
+       "primary": true,
+       "globe": "earth"
+      }
+     ]
+    },
+    {
+     "pageid": 1001,
+     "ns": 0,
+     "title": "Abu Qubays (mountain)",
+     "index": 2,
+     "description": "Sacred mountain in Mecca, Saudi Arabia",
+     "coordinates": [
+      {
+       "lat": 21.42,
+       "lon": 39.83,
+       "primary": true,
+       "globe": "earth"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "Paris": {
+  "batchcomplete": true,
+  "query": {
+   "pages": [
+    {
+     "pageid": 1000,
+     "ns": 0,
+     "title": "Paris",
+     "index": 1,
+     "description": "Capital and largest city of France",
+     "coordinates": [
+      {
+       "lat": 48.86,
+       "lon": 2.35,
+       "primary": true,
+       "globe": "earth"
+      }
+     ]
+    },
+    {
+     "pageid": 1001,
+     "ns": 0,
+     "title": "Paris (disambiguation)",
+     "index": 2,
+     "description": "Topics referred to by the same term"
+    }
+   ]
+  }
+ }
+}

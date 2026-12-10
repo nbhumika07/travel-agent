@@ -1,0 +1,70 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 166537,
+    "ns": 0,
+    "title": "Jaipur",
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 960,
+     "height": 720
+    },
+    "description": "Capital of Rajasthan, India",
+    "descriptionsource": "local",
+    "extract": "Jaipur (Rajasthani: Jayapura, pronounced [\u02c8d\u0361\u0291\u025bp\u028a\u027e\u1d4a]) is the capital and largest city of the north-western Indian state of Rajasthan. As of 2011, the city had a population of 3.1 million, making it the tenth-most populous city in the country.",
+    "coordinates": [
+     {
+      "lat": 26.915,
+      "lon": 75.82,
+      "primary": true,
+      "globe": "earth"
+     }
+    ]
+   },
+   {
+    "pageid": 298028,
+    "ns": 0,
+    "title": "Panaji",
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Panaji_City.JPG/960px-Panaji_City.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 960,
+     "height": 720
+    },
+    "description": "Capital city of the Indian state of Goa",
+    "descriptionsource": "local",
+    "extract": "Panaji (formerly Nova Goa; ; Goan Konkani: Ponnjem, IPA: [p\u0275\u0273d\u0361\u0291\u025b\u0303] ; Portuguese: Pangim), also known as Panjim, is the capital of the Indian state of Goa and the headquarters of the North Goa district. It was previously the territorial capital of the former Portuguese India (Estado da \u00cdndia).",
+    "coordinates": [
+     {
+      "lat": 15.49888889,
+      "lon": 73.82777778,
+      "primary": true,
+      "globe": "earth"
+     }
+    ]
+   },
+   {
+    "pageid": 4387773,
+    "ns": 0,
+    "title": "Udaipur",
+    "thumbnail": {
+     "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Evening_view%2C_City_Palace%2C_Udaipur.jpg/960px-Evening_view%2C_City_Palace%2C_Udaipur.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+     "width": 960,
+     "height": 640
+    },
+    "description": "City in Rajasthan, India",
+    "descriptionsource": "local",
+    "extract": "Udaipur (Hindi: IPA: [\u028ad\u0259jp\u028a\u027e], ) (ISO 15919: Udayapura) is a city in the north-western Indian state of Rajasthan, about 415 km (258 mi) south of the state capital Jaipur. It serves as the administrative headquarters of Udaipur district.",
+    "coordinates": [
+     {
+      "lat": 24.58,
+      "lon": 73.68,
+      "primary": true,
+      "globe": "earth"
+     }
+    ]
+   }
+  ]
+ }
+}

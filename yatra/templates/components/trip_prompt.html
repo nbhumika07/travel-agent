@@ -1,0 +1,17 @@
+{# Natural-language trip box: used on the landing page and the planner. #}
+<form class="prompt-box" action="{{ url_for('main.planner') }}" method="get" data-prompt-form>
+  <label class="visually-hidden" for="{{ prompt_id }}">Describe your trip</label>
+  <textarea id="{{ prompt_id }}" name="prompt" rows="2" maxlength="1000" required
+            placeholder="4 days in Jaipur in March for two, around 40,000 rupees, we love forts and street food"
+            >{{ prefill or '' }}</textarea>
+  <button class="button button--accent prompt-box__submit" type="submit">
+    Plan my trip <svg class="icon"><use href="#i-arrow-right"/></svg>
+  </button>
+</form>
+{% if examples %}
+<div class="example-prompts" aria-label="Example requests">
+  {% for example in examples %}
+  <button type="button" class="chip" data-example="{{ example }}">{{ example }}</button>
+  {% endfor %}
+</div>
+{% endif %}

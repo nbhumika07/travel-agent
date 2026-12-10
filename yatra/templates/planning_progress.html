@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Planning your trip · Yatra{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h1 class="display-2" id="progress-title">{% if kind == 'plan' %}Planning your trip{% elif kind == 'local' %}Finding places to stay and eat{% else %}Updating your trip{% endif %}</h1>
+  <p class="lead muted" id="progress-lead">Your AI travel team is working. Each step below appears as it really happens.</p>
+</section>
+
+<section class="wrap progress" data-job="{{ job_id }}" data-kind="{{ kind }}" data-trip="{{ trip_id }}">
+  <div class="progress__route card">
+    {% with mode="live" %}{% include "components/agent_list.html" %}{% endwith %}
+    <div class="progress__bar" aria-hidden="true"><span id="progress-fill"></span></div>
+    <p class="muted small" id="connection-note" role="status"></p>
+    <div class="button-row">
+      <button class="button button--ghost button--small" type="button" id="cancel-job">
+        <svg class="icon"><use href="#i-x"/></svg>Cancel</button>
+    </div>
+  </div>
+
+  <div class="progress__side">
+    <section class="card needs-input" id="needs-input" hidden aria-live="assertive">
+      <h2 class="display-3"><svg class="icon"><use href="#i-circle-help"/></svg> The planner needs your answer</h2>
+      <p id="needs-question"></p>
+      <div class="button-row" id="needs-options"></div>
+    </section>
+    <section class="card error-card" id="job-error" hidden role="alert">
+      <h2 class="display-3"><svg class="icon"><use href="#i-circle-alert"/></svg> The agents couldn't finish</h2>
+      <p id="job-error-message"></p>
+      <div class="button-row">
+        <button class="button" type="button" id="retry-job" hidden><svg class="icon"><use href="#i-refresh-cw"/></svg>Try again</button>
+        <a class="button button--ghost" href="{{ url_for('main.planner') }}">Back to the planner</a>
+        {% if trip_id %}<a class="button button--ghost" href="{{ url_for('main.trip_results', trip_id=trip_id) }}">Back to the trip</a>{% endif %}
+      </div>
+    </section>
+    <section class="card activity">
+      <h2 class="display-3">Activity log</h2>
+      <p class="muted small">Every decision, tool call and model call, in order.</p>
+      <ol class="activity__list" id="activity-list" aria-live="off"></ol>
+    </section>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/progress.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ name }} · Yatra{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">{% endblock %}
+{% block content %}
+<section class="destination-hero" data-destination="{{ name }}">
+  <img class="destination-hero__image" alt="" hidden referrerpolicy="no-referrer">
+  <div class="wrap destination-hero__inner">
+    <p class="trip-hero__eyebrow"><a href="{{ url_for('main.destinations') }}">Destinations</a>{% if entry %} / {{ entry.country }}{% endif %}</p>
+    <h1 class="display-1">{{ name }}</h1>
+    <p class="lead" data-description>{% if entry %}{{ entry.tags | join(', ') | capitalize }}{% endif %}</p>
+    <div class="button-row">
+      <a class="button button--accent" href="{{ url_for('main.planner', destination=name) }}">Plan a trip to {{ name }}</a>
+      <button class="button button--ghost-light" type="button" data-favorite="{{ name }}" aria-pressed="false" {% if not entry %}hidden{% endif %}>
+        <svg class="icon"><use href="#i-heart"/></svg><span>Save</span></button>
+    </div>
+  </div>
+</section>
+<div class="wrap destination-body" id="destination-body" aria-busy="true">
+  <p class="loading-line"><svg class="icon spin"><use href="#i-loader-circle"/></svg>Loading sights and weather from Wikipedia and Open-Meteo…</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script src="{{ url_for('static', filename='js/destinations.js') }}"></script>
+{% endblock %}

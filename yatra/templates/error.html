@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ status }} · Yatra{% endblock %}
+{% block content %}
+<section class="wrap page-head empty-state">
+  <p class="muted">Error {{ status }}</p>
+  <h1 class="display-2">{{ message }}</h1>
+  <p><a class="button" href="{{ url_for('main.index') }}">Back to the start</a>
+     <a class="button button--ghost" href="{{ url_for('main.my_trips') }}">My trips</a></p>
+</section>
+{% endblock %}
