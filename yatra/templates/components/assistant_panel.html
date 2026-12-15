@@ -7,7 +7,19 @@
     <button class="icon-button" type="button" data-assistant-toggle aria-label="Close the assistant"><svg class="icon"><use href="#i-x"/></svg></button>
   </header>
   <ol class="assistant__messages" id="assistant-messages" aria-live="polite">
-    <li class="message message--assistant">Ask about this trip (“will it rain on day 2?”, “where can we eat near Hawa Mahal?”) or change it (“add a day for shopping”).</li>
+    <li class="message message--assistant">{% if plan %}Ask about this itinerary or request a change like “add a day for shopping”.
+      <div class="assistant__ideas">
+        <button type="button" data-question="Show me day 1">Day 1 schedule</button>
+        <button type="button" data-question="Budget breakdown">Budget breakdown</button>
+        <button type="button" data-question="Compare hotels">Compare stays</button>
+        <button type="button" data-question="Where can we eat nearby?">Nearby food</button>
+      </div>
+      {% else %}Where would you like to go? Tell me a city, a budget or the kinds of places you enjoy.
+      <div class="assistant__ideas">
+        <button type="button" data-question="I want to visit Jaipur">Explore Jaipur</button>
+        <button type="button" data-question="Suggest destinations for nature and beaches">Nature and beaches</button>
+      </div>
+      {% endif %}</li>
   </ol>
   <form class="assistant__form" id="assistant-form">
     <label class="visually-hidden" for="assistant-input">Message</label>

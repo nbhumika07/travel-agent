@@ -46,6 +46,10 @@
     const closeTable = () => {
       if (table) {
         const [head, ...body] = table.filter((row) => !row.every((cell) => /^:?-{2,}:?$/.test(cell)));
+        if (!head) {
+          table = null;
+          return;
+        }
         out.push(`<div class="message__table"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead>`
           + `<tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
         table = null;
@@ -126,12 +130,23 @@
     }
   });
 
+  panel.querySelectorAll("[data-question]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!busy && !input.value.trim()) {
+        input.value = button.dataset.question;
+        form.requestSubmit();
+      }
+      input.focus();
+    });
+  });
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const text = input.value.trim();
     if (!text || busy) {
       return;
     }
+    messages.querySelectorAll("button.chip").forEach(b => b.remove());
     busy = true;
     input.value = "";
     add("user", escapeHtml(text));
@@ -139,22 +154,39 @@
     try {
       const started = await api("/api/assistant", {
         method: "POST",
-        body: { message: text, conversationId: conversationId || undefined, planId: plan ? plan.id : undefined },
+        body: { message: text, version: plan?.version, conversationId: conversationId || undefined, planId: plan ? plan.id : undefined },
       });
       followJob(started.jobId, {
         onEvent: (ev) => {
-          if (ev.type === "agent" && ev.state === "working") {
+          if (ev.type === "step" && ev.step?.kind === "tool") {
+            pending.textContent = "Checking travel data…";
+          } else if (ev.type === "agent" && ev.state === "working") {
             pending.innerHTML = `<span class="muted">${escapeHtml(ev.agent)}: ${escapeHtml(ev.message)}</span>`;
           } else if (ev.type === "result") {
             busy = false;
             conversationId = ev.conversationId;
             store.setItem(storeKey, conversationId);
+            if (ev.tripId && !plan) store.setItem("yatra.chat."+ev.tripId, conversationId);
             let html = renderMarkdown(ev.reply);
             if (ev.tripId && (!plan || ev.tripId !== plan.id || ev.version !== plan.version)) {
               const href = `/trips/${ev.tripId}?version=${ev.version}`;
               html += `<p><a href="${href}">Open version ${ev.version}</a></p>`;
             }
             pending.innerHTML = html;
+            if (ev.confirmation) {
+              for (const choice of ["Confirm", "Cancel"]) {
+                const button = document.createElement("button");
+                button.className = "chip";
+                button.type = "button";
+                button.textContent = choice;
+                button.onclick = () => {
+                  if (busy || input.value.trim()) return;
+                  input.value = choice;
+                  form.requestSubmit();
+                };
+                pending.append(button);
+              }
+            }
           } else if (ev.type === "error") {
             busy = false;
             pending.className = "message message--error";

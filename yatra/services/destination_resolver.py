@@ -381,6 +381,8 @@ def resolve(text: str, *, ref: str | None = None, network: bool = True) -> dict:
     result = _resolve(text, norm, network)
     if result["status"] != "unavailable":
         with _lock:
+            if len(_cache) >= 512:
+                _cache.pop(next(iter(_cache)))
             _cache[cache_key] = result
     return result
 
@@ -466,7 +468,7 @@ def _match_kind(name: str, place: dict) -> str:
 
 # ---- reading destinations out of a sentence ---------------------------------------------
 
-NEAR = re.compile(r"\b(?:(?:somewhere|places?|spots?|destinations?)\s+(?:near|around|close to|outside)|"
+NEAR = re.compile(r"\b(?:(?:somewhere|places?|spots?|destinations?|beaches|mountains|towns|cities)\s+(?:near|around|close to|outside)|"
                   r"getaways?\s+(?:near|around|close to|from)|(?:trip|weekend|drive)\s+(?:near|close to))\s+"
                   r"([a-z][\w' -]+?)(?=\s+(?:for|in|under|with|this|next|on)\b|[,.!?]|$)", re.I)
 MULTI = re.compile(r"\b(?:covering|cover|visit(?:ing)?|including|both|see|trip to|to)\s+"

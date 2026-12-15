@@ -29,6 +29,36 @@ BUFFER_SHARE = Decimal("0.07")      # misc + emergency buffer together
 MISC_SHARE = Decimal("0.04")        # of the subtotal; the rest of BUFFER_SHARE is the emergency buffer
 
 
+def daily_estimates(plan):
+    """Allocate rounded category totals without changing the group estimate."""
+    days = plan["itinerary"]
+    n = len(days)
+    if not n:
+        return []
+    style = plan["style"]
+    weights = {
+        "travel": [1] + [0]*(n-1),
+        "return": [0]*(n-1) + [1],
+        "stay": [1]*(n-1) + [0],
+        "activities": [sum(i.get("cost",0) for i in d["items"] if i["kind"]=="visit") for d in days],
+        "local": [LOCAL_TRANSPORT_BASE_DAY[style]+LOCAL_TRANSPORT_PER_KM[style]*d["km"] for d in days],
+    }
+    amounts = [0]*n
+    for category in plan["budget"]["categories"]:
+        factors = weights.get(category["key"], [1]*n)
+        if not sum(factors):
+            factors = [1]*n
+        cumulative = 0
+        assigned = 0
+        for idx, weight in enumerate(factors):
+            cumulative += weight
+            portion = round(category["amount"]*cumulative/sum(factors))
+            amounts[idx] += portion-assigned
+            assigned = portion
+    amounts[0] += plan["budget"]["total"] - sum(amounts)
+    return amounts
+
+
 def cost_level(country_code: str) -> float:
     return COST_LEVEL.get((country_code or "").upper(), DEFAULT_COST_LEVEL)
 

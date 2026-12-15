@@ -15,6 +15,7 @@ import threading
 import time
 
 from utils.errors import ToolError
+from services.providers import reservation_url
 from services.http_client import get_json
 from utils.geo_math import distance_km
 
@@ -24,7 +25,7 @@ NOMINATIM_GAP_SECONDS = 1.1
 OVERPASS_TIMEOUT_SECONDS = 40
 
 STAY_TYPES = {"hotel": "Hotel", "guest_house": "Guest house", "hostel": "Hostel", "apartment": "Apartment",
-              "motel": "Motel"}
+              "motel": "Motel", "resort":"Resort", "chalet":"Chalet", "homestay":"Homestay", "villa":"Villa"}
 FOOD_TYPES = {"restaurant": "Restaurant", "cafe": "Café", "fast_food": "Quick bites", "food_court": "Food court"}
 OSM_KINDS = {"n": "node", "w": "way", "r": "relation"}
 
@@ -48,13 +49,19 @@ def _place(osm_type: str, osm_id: int, lat: float, lon: float, kind: str, value:
         "name": name,
         "lat": float(lat),
         "lon": float(lon),
+        "reservationUrl": reservation_url(f"osm:{osm_type[0]}{osm_id}", tags),
+        "agency": (kind, value) in {("shop", "travel_agency"), ("office", "travel_agent"), ("office", "tour_operator")},
         "stay": value if kind == "tourism" and value in STAY_TYPES else None,
         "food": value if kind == "amenity" and value in FOOD_TYPES else None,
         "stars": int(stars[0]) if stars[:1].isdigit() else None,
         "cuisine": [c.strip().replace("_", " ") for c in str(tags.get("cuisine", "")).split(";") if c.strip()][:4],
         "vegetarian": {"only": "Vegetarian only", "yes": "Vegetarian options"}.get(tags.get("diet:vegetarian", "")),
         "openingHours": tags.get("opening_hours"),
-        "website": tags.get("website") or tags.get("contact:website"),
+        "website": next((u for u in (tags.get("website"), tags.get("contact:website"))
+                         if isinstance(u, str) and u.startswith(("https://", "http://"))), None),
+        "amenities": [label for key, label in (("internet_access", "Wi-Fi"), ("wheelchair", "Wheelchair access"),
+                                               ("parking", "Parking"), ("swimming_pool", "Pool"))
+                      if tags.get(key) in (("wlan",) if key == "internet_access" else ("yes",))],
         "phone": tags.get("phone") or tags.get("contact:phone"),
         "address": address,
         "fullAddress": address,
@@ -197,7 +204,8 @@ def search(query: str, lat: float, lon: float, box: float = 0.06, limit: int = 1
             "lon": float(row["lon"]),
             "address": _full_address(row.get("display_name", ""), name),
             "openingHours": tags.get("opening_hours"),
-            "website": tags.get("website") or tags.get("contact:website") or tags.get("url"),
+            "website": next((u for u in (tags.get("website"), tags.get("contact:website"), tags.get("url"))
+                             if isinstance(u, str) and u.startswith(("https://","http://"))), None),
             "phone": tags.get("phone") or tags.get("contact:phone"),
             "cuisine": [c.strip().replace("_", " ") for c in str(tags.get("cuisine", "")).split(";") if c.strip()][:3],
             "fee": {"yes": True, "no": False}.get(tags.get("fee", "")),
@@ -211,7 +219,7 @@ def search(query: str, lat: float, lon: float, box: float = 0.06, limit: int = 1
 
 def _fetch_overpass(stay_centre: tuple[float, float], food_centres: list[tuple[float, float]]) -> list[dict]:
     lat, lon = stay_centre
-    parts = [f'nwr(around:3000,{lat:.5f},{lon:.5f})["tourism"~"^(hotel|guest_house|hostel|apartment|motel)$"]["name"];']
+    parts = [f'nwr(around:3000,{lat:.5f},{lon:.5f})["tourism"~"^(hotel|guest_house|hostel|apartment|motel|resort|chalet|homestay|villa)$"]["name"];']
     for f_lat, f_lon in food_centres:
         parts.append(f'nwr(around:1200,{f_lat:.5f},{f_lon:.5f})["amenity"~"^(restaurant|cafe|fast_food)$"]["name"];')
     query = "[out:json][timeout:35];(" + "".join(parts) + ");out center tags 400;"
@@ -266,7 +274,7 @@ def looks_like_meat(place: dict) -> bool:
 
 
 def is_generic_stay(place: dict) -> bool:
-    return place["name"].lower().strip() in GENERIC_STAY_NAMES
+    return place["name"].lower().split(",")[0].strip() in GENERIC_STAY_NAMES
 
 
 # ---- choosing --------------------------------------------------------------------------
@@ -298,7 +306,7 @@ def pick_stays(places: list[dict], centre: tuple[float, float], style: str, limi
             "typeLabel": f"{p['stars']}-star hotel" if p["stars"] and p["stay"] == "hotel" else STAY_TYPES[p["stay"]],
             "fitsStyle": STYLE_FIT[style](p) == 0,
         })
-    stays.sort(key=lambda p: (STYLE_FIT[style](p), _detail(p), p["distanceKm"]))
+    stays.sort(key=lambda p: (STYLE_FIT[style](p), p["distanceKm"], _detail(p)))
     return stays[:limit]
 
 
@@ -316,3 +324,8 @@ def pick_food(places: list[dict], centre: tuple[float, float], used: set[str], l
     chosen = food[:limit]
     used.update(p["id"] for p in chosen)
     return chosen
+
+
+def travel_agencies(lat: float, lon: float) -> list[dict]:
+    """Keep only explicitly classified businesses in the destination area."""
+    return [p for p in _nominatim("travel agency", lat, lon, 0.12) if p.get("agency")]

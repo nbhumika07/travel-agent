@@ -119,6 +119,8 @@
     "scotland of india": ["Coorg", "Shillong"]
   },
   "regions": {
+    "ncr": {"name": "Delhi NCR", "states": ["Delhi"]},
+    "delhi ncr": {"name": "Delhi NCR", "states": ["Delhi"]},
     "himachal": {"name": "Himachal Pradesh", "states": ["Himachal Pradesh"]},
     "himachal pradesh": {"name": "Himachal Pradesh", "states": ["Himachal Pradesh"]},
     "uttarakhand": {"name": "Uttarakhand", "states": ["Uttarakhand"]},

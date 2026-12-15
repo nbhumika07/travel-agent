@@ -230,7 +230,7 @@ def test_unknown_job(client):
 def test_schema_and_detail_tables(app, client):
     plan = make_trip(client)
     database = app.extensions["yatra"]["db"]
-    assert database.schema_version() == 2
+    assert database.schema_version() == 3
     assert database.count_rows("itinerary_days", plan["id"], 1) == plan["days"]
     visits = sum(len(d["items"]) for d in plan["itinerary"])
     assert database.count_rows("itinerary_items", plan["id"], 1) == visits
@@ -243,7 +243,7 @@ def test_migrations_run_once(tmp_path):
     path = str(tmp_path / "m.db")
     Database(path).set_favorite("Goa", True)
     reopened = Database(path)
-    assert reopened.schema_version() == 2 and reopened.list_favorites() == ["Goa"]
+    assert reopened.schema_version() == 3 and reopened.list_favorites() == ["Goa"]
 
 
 def test_trips_from_the_previous_yatra_are_imported(tmp_path, app, client):

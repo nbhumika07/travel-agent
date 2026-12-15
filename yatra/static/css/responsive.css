@@ -255,6 +255,8 @@
     bottom: 0;
     width: 100vw;
     height: min(85vh, 640px);
+    height: min(90dvh, 680px);
+    padding-bottom: env(safe-area-inset-bottom);
     border-radius: var(--radius-l) var(--radius-l) 0 0;
   }
 }

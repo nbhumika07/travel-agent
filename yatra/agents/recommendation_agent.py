@@ -74,7 +74,7 @@ def recommend_node(state: dict, config: RunnableConfig) -> dict:
         centre = (sum(v["lat"] for v in visits) / len(visits), sum(v["lon"] for v in visits) / len(visits))
         names = {v["title"] for v in visits} | {p["name"] for p in state["research"]["attractions"]}
         for a in local_explorer.activities_for_plan(trace, RECOMMEND, place, req["interests"], names, centre):
-            recs.append({"type": "activity", "title": a["name"],
+            recs.append({"type": "activity", "title": a["name"], "placeId":a["id"], "feeTag":a.get("fee"),
                          "detail": " · ".join(x for x in (a["type"], a.get("address")) if x),
                          "reason": a["why"], "url": a.get("website") or a["url"], "source": a["source"],
                          "lat": a["lat"], "lon": a["lon"], "openingHours": a.get("openingHours")})
@@ -146,7 +146,7 @@ def _local(state: dict, days: list[dict]) -> dict | None:
         if s["fitsStyle"]:
             reasons.insert(0, f"matches your {state['budget']['style']} stay level")
         if s.get("stars"):
-            reasons.append(f"{s['stars']}-star rating listed on OpenStreetMap")
+            reasons.append(f"{s['stars']}-star property classification on OpenStreetMap")
         stays.append({**s, "reason": "; ".join(reasons).capitalize() + "."})
     used = {i["venue"]["id"] for d in days for i in d["items"] if i.get("venue") and i["venue"].get("id")}
     food: dict[str, list[dict]] = {}

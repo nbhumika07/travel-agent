@@ -39,15 +39,22 @@ def start_action(action: str, payload: dict) -> Job:
     same action can be retried later (see /api/jobs/<id>/retry)."""
     service = trips()  # resolved now: the job runs outside the request
     trip_id = payload.get("tripId")
+    work = job_work(service, action, payload)
+    return jobs().start(action, work, trip_id=trip_id, payload={"action": action, **payload})
+
+
+def job_work(service, action, payload):
+    from services.edits import apply_edit
+    trip_id = payload.get("tripId")
     work = {
+        "edit": lambda trace: apply_edit(service, trace, trip_id, payload["change"]),
         "plan": lambda trace: service.plan(trace, payload["request"]),
         "revise": lambda trace: service.revise(trace, trip_id, payload["instruction"]),
         "accept": lambda trace: service.accept_as_is(trace, trip_id),
         "local": lambda trace: service.refresh_local(trace, trip_id),
-        "assistant": lambda trace: service.chat(trace, payload["message"], payload.get("conversationId"), trip_id),
+        "assistant": lambda trace: service.chat(trace, payload["message"], payload.get("conversationId"), trip_id, payload.get("version")),
     }[action]
-    kind = action if action != "revise" else "revise"
-    return jobs().start(kind, work, trip_id=trip_id, payload={"action": action, **payload})
+    return work
 
 
 def accepted(job: Job):

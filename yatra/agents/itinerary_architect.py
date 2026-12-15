@@ -52,12 +52,17 @@ def _clock(minutes: int) -> str:
 
 
 def _pick_day_places(pool: list[dict], *, slots: int, capacity: int, prefer_indoor: bool,
-                     centre: tuple[float, float]) -> list[dict]:
+                     centre: tuple[float, float], mode: str = "DRIVE") -> list[dict]:
+    def allowance(km):
+        if mode=="DRIVE":
+            return geo.local_travel_minutes(km)
+        return max(5, round(km*{"WALK":16,"BICYCLE":6,"TRANSIT":5}[mode]))
+
     if not pool or slots <= 0:
         return []
     seed = next((p for p in pool if p["indoor"]), pool[0]) if prefer_indoor else pool[0]
     chosen = [seed]
-    used = seed["visitMinutes"] + geo.local_travel_minutes(
+    used = seed["visitMinutes"] + allowance(
         geo.distance_km(centre[0], centre[1], seed["lat"], seed["lon"]))
     remaining = [p for p in pool if p is not seed]
     while len(chosen) < slots and remaining:
@@ -67,7 +72,7 @@ def _pick_day_places(pool: list[dict], *, slots: int, capacity: int, prefer_indo
                            - p["score"] * 0.4)
         fitting = None
         for candidate in shortlist:
-            extra = candidate["visitMinutes"] + geo.local_travel_minutes(
+            extra = candidate["visitMinutes"] + allowance(
                 geo.distance_km(last["lat"], last["lon"], candidate["lat"], candidate["lon"]))
             if used + extra <= capacity:
                 fitting = candidate
@@ -294,7 +299,7 @@ def _build_day(trace, number: int, day_date: date | None, places: list[dict], *,
                origin: dict | None, arrival: dict | None, departure: dict | None, weather: dict | None,
                level: float, food: list[dict], used_food: set[str], base: dict | None,
                stay_point: tuple[float, float]) -> dict:
-    t = DAY_START[req["pace"]]
+    t = req.get("_dayStart", DAY_START[req["pace"]])
     items: list[dict] = []
     diet, likes_food = req.get("diet"), "food" in req["interests"]
     rainy = bool(weather and weather.get("wet"))
@@ -334,11 +339,19 @@ def _build_day(trace, number: int, day_date: date | None, places: list[dict], *,
         venue = _pick_meal(food, stay_point, used_food, "breakfast", diet, likes_food)
         items.append(_meal_item("breakfast", t - 60, 45, venue, stay_name, diet, city))
 
-    legs, route = _legs(trace, stay_point, places, number)
+    from services.map_service import matrix_minutes
+    mode = req.get("localMode", "DRIVE")
+    points = [stay_point] + [(p["lat"], p["lon"]) for p in places]
+    durations = matrix_minutes(points, mode)
+    if mode == "DRIVE":
+        legs, route = _legs(trace, stay_point, places, number)
+    else:
+        legs = [(geo.distance_km(*a, *b), "straight line (approximate)") for a,b in zip(points,points[1:])]
+        route = None
     lunch_done = t >= 14 * 60
     prev_name, prev_point = stay_name, stay_point
     km_total = 0.0
-    for p, (leg_km, basis) in zip(places, legs):
+    for index, (p, (leg_km, basis)) in enumerate(zip(places, legs)):
         if not lunch_done and t >= 12 * 60 + 30:
             venue = _pick_meal(food, prev_point, used_food, "lunch", diet, likes_food)
             items.append(_meal_item("lunch", t, 60, venue, prev_name, diet, city))
@@ -346,6 +359,13 @@ def _build_day(trace, number: int, day_date: date | None, places: list[dict], *,
             lunch_done = True
         travel = (geo.road_travel_minutes(leg_km) if basis.startswith("road")
                   else geo.local_travel_minutes(leg_km))
+        if index in durations:
+            travel = durations[index]
+            basis += " / schedule based on Google Routes " + mode.lower()
+        elif mode != "DRIVE":
+            # Planning allowance only, never presented as a provider travel time.
+            travel = max(5, round(leg_km * {"WALK":16,"BICYCLE":6,"TRANSIT":5}[mode]))
+            basis += " / rough " + mode.lower() + " schedule allowance"
         t += travel
         items.append(_visit_item(p, t, travel, leg_km, basis, req, level, rainy))
         km_total += leg_km
@@ -478,7 +498,7 @@ def itinerary_node(state: dict, config: RunnableConfig) -> dict:
             else:
                 capacity, slots = min(capacity, 240), min(slots, 2)
         chosen = _pick_day_places(pool, slots=slots, capacity=capacity,
-                                  prefer_indoor=bool(weather and weather.get("wet")), centre=stay_point)
+                                  prefer_indoor=bool(weather and weather.get("wet")), centre=stay_point, mode=req.get("localMode","DRIVE"))
         pool = [p for p in pool if p not in chosen]
         days.append(_build_day(trace, n, day_date, chosen, req=req, place=place, origin=origin, arrival=arrival,
                                departure=departure, weather=weather, level=level, food=food,

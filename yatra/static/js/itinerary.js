@@ -22,7 +22,7 @@
     }
     const [lat, lon] = button.dataset.showOnMap.split(",").map(Number);
     document.getElementById("map-section").scrollIntoView();
-    window.YatraMap.focus(lat, lon);
+    window.YatraMap.focus(lat, lon,button.dataset.placeKey);
   });
   window.YatraBudget.colourise();
   window.YatraBudget.donut(document.getElementById("budget-donut"), plan.budget);
@@ -65,11 +65,11 @@
     if (remove) {
       const title = remove.dataset.removeStop;
       const ok = await confirmAction(
-        `Remove ${title} from the plan? The agents will rearrange the days and save the result as a new version. The current version stays in the history.`,
+        `Remove ${title} from the plan? The agents will update this day and save the result as a new version. The current version stays in the history.`,
         { title: "Remove this stop?", confirmLabel: "Remove" },
       );
       if (ok) {
-        change(`/api/trips/${plan.id}/stops/remove`, { title }, remove);
+        change(`/api/trips/${plan.id}/edit`, { action:"remove", key:remove.closest("[data-stop]").dataset.stop,version:plan.version }, remove);
       }
       return;
     }

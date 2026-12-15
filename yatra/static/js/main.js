@@ -150,7 +150,14 @@ window.Yatra = (() => {
       }
       source = new EventSource(`/api/jobs/${jobId}/events?after=${lastId}`);
       ["status", "agent", "step", "result", "error"].forEach((type) => {
-        source.addEventListener(type, (message) => deliver(JSON.parse(message.data)));
+        source.addEventListener(type, (message) => {
+          // A network error shares the event name with a job error, but has no JSON body.
+          if (typeof message.data !== "string") return;
+          let payload;
+          try { payload = JSON.parse(message.data); }
+          catch { source.close(); poll(); return; }
+          deliver(payload);
+        });
       });
       source.onopen = () => {
         failures = 0;

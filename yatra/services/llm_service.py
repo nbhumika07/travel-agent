@@ -29,9 +29,9 @@ def _get_client():
 
 
 def _fail(trace: Trace, agent: str, what: str, exc: Exception) -> None:
-    logger.warning("LLM %s failed for %s: %s", what, agent, exc)
+    logger.warning("LLM %s failed for %s: %s", what, agent, type(exc).__name__)
     trace.add(agent, "llm", f"LLM {what} failed, using rule-based fallback",
-              f"{type(exc).__name__}: {str(exc)[:160]}", status="fallback")
+              type(exc).__name__, status="fallback")
 
 
 def complete_json(trace: Trace, agent: str, purpose: str, system: str, user: str) -> dict | None:
@@ -113,11 +113,15 @@ def run_tools(trace: Trace, agent: str, purpose: str, system: str, user: str,
                                 "function": {"name": c.function.name, "arguments": c.function.arguments}}
                                for c in tool_calls],
             })
+            if len(tool_calls) > 6:
+                raise ValueError("Too many tool requests")
             for call in tool_calls:
                 tool = by_name.get(call.function.name)
                 try:
                     args = json.loads(call.function.arguments or "{}")
                 except json.JSONDecodeError:
+                    args = {}
+                if not isinstance(args, dict) or any(k.startswith("_") for k in args):
                     args = {}
                 if tool is None:
                     result: Any = {"error": f"unknown tool {call.function.name}"}

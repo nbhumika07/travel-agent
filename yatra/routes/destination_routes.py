@@ -25,7 +25,17 @@ def destination_list(interests: list[str], query: str) -> list[dict]:
         ranked = {d["name"]: d for d in catalog.recommend_destinations(interests, limit=60)}
         items = [d for d in items if d["name"] in ranked]
         items.sort(key=lambda d: -len(ranked[d["name"]]["matched"]))
-    if query:
+    distances = {}
+    shape = resolver.read_request(query)
+    if shape["kind"] == "nearby":
+        anchor = resolver.resolve(shape["anchor"], network=False)
+        if anchor["status"] != "resolved":
+            return []
+        distances = {d["name"]:d["distanceKm"] for d in resolver.nearby(anchor["place"],limit=60)}
+        items = sorted([d for d in items if d["name"] in distances],key=lambda d:distances[d["name"]])
+        if "beaches" in query.lower():
+            items = [d for d in items if "beaches" in d["tags"]]
+    elif query:
         # Same matching as trip planning: names, other names, nicknames, codes and typos,
         # plus state or country ("Kerala" lists its destinations).
         lowered = resolver.normalise(query)
@@ -40,7 +50,7 @@ def destination_list(interests: list[str], query: str) -> list[dict]:
     for d in items:
         card = cached.get(d.get("wikiTitle", d["name"]))
         out.append({"name": d["name"], "country": d["country"], "region": d.get("region", ""), "tags": d["tags"],
-                    "favorite": d["name"] in favorites, "hasCatalogueRates": "hotelRates" in d,
+                    "nearbyKm": distances.get(d["name"]), "favorite": d["name"] in favorites, "hasCatalogueRates": "hotelRates" in d,
                     "image": wiki.thumb(card["image"], 330) if card and card.get("image") else None,
                     "imageKnown": d.get("wikiTitle", d["name"]) in cached})
     return out

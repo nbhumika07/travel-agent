@@ -29,9 +29,34 @@ def test_questions_never_change_the_trip(client):
     assert client.get(f"/api/trips/{plan['id']}/versions").get_json()["versions"][-1]["version"] == 1
 
 
+def test_saved_trip_answers(client, monkeypatch):
+    from agents import assistant
+
+    plan = make_trip(client)
+    def unexpected(*args, **kwargs):
+        raise AssertionError("Saved trip questions should not call the model or tools")
+
+    monkeypatch.setattr(assistant.llm, "complete_json", unexpected)
+    monkeypatch.setattr(assistant, "_llm_answer", unexpected)
+    monkeypatch.setattr(assistant, "run_tool", unexpected)
+    for number, question in enumerate(("Show me day 1", "And day 2?"), 1):
+        reply = ask(client, question, plan)["reply"]
+        for item in plan["itinerary"][number - 1]["items"]:
+            assert item["title"] in reply and item["time"] in reply
+    assert "Try asking about day 1" in ask(client, "Day 99", plan)["reply"]
+    budget = plan["budget"]
+    reply = ask(client, "Budget breakdown", plan)["reply"]
+    assert assistant._fmt(budget["total"], budget["currency"]) in reply
+    assert all(c["label"] in reply for c in budget["categories"])
+    assert "per person" in reply
+    assert len(client.get(f"/api/trips/{plan['id']}/versions").get_json()["versions"]) == 1
+
+
 def test_routing_rules():
     plan = {"destination": {"name": "Ooty"}}
     assert _rule_intent("what else niche places are there", plan) == "question"
+    assert _rule_intent("more viewpoints", plan) == "question"
+    assert _rule_intent("cheaper hotels", plan) == "question"
     assert _rule_intent("Hows moddys", plan) == "question"
     assert _rule_intent("can you add Doddabetta to my plan", plan) == "modify_plan"
     assert _rule_intent("make it more relaxed", plan) == "modify_plan"

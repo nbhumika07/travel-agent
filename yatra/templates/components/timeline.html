@@ -23,6 +23,7 @@
       {% if day.note %}<p class="muted">{{ day.note }}</p>{% endif %}
     </div>
     <div class="day__facts">
+      {% if plan.dailyEstimates %}<span class="fact" title="Estimated group spend including travel and overnight costs">About {{ plan.dailyEstimates[day.day - 1] | money(plan.budget.currency) }} for the group</span>{% endif %}
       {% if day.weather %}
       <span class="fact" title="Forecast from Open-Meteo"><svg class="icon"><use href="#i-{{ 'cloud-rain' if day.weather.wet else 'cloud-sun' }}"/></svg>
         {{ day.weather.summary }}, {{ day.weather.tempMin | round | int }}–{{ day.weather.tempMax | round | int }}°C</span>

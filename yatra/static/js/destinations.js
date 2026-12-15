@@ -71,7 +71,7 @@
             referrerpolicy="no-referrer" data-image-for="${escapeHtml(d.name)}" ${d.image ? `src="${d.image}"` : "hidden"}></span>
           <span class="destination-card__body">
             <span class="destination-card__name">${escapeHtml(d.name)}</span>
-            <span class="destination-card__meta">${escapeHtml(d.region ? d.region + ", " : "")}${escapeHtml(d.country)} · ${escapeHtml(d.tags.slice(0, 2).join(", "))}</span>
+            <span class="destination-card__meta">${escapeHtml(d.region ? d.region + ", " : "")}${escapeHtml(d.country)} ${d.nearbyKm != null ? "· "+d.nearbyKm+" km straight line" : ""} · ${escapeHtml(d.tags.slice(0, 2).join(", "))}</span>
           </span>
         </a>
         <button class="fav-button" type="button" data-fav="${escapeHtml(d.name)}" aria-pressed="${isFavorite}"
@@ -79,7 +79,9 @@
       </li>`;
     }
 
+    let generation = 0;
     async function load() {
+      const requestId = ++generation;
       const data = new FormData(form);
       const params = new URLSearchParams();
       const query = (data.get("q") || "").toString().trim();
@@ -89,6 +91,7 @@
       grid.setAttribute("aria-busy", "true");
       try {
         const result = await api(`/api/destinations?${params}`);
+        if (requestId !== generation) return;
         let items = result.destinations;
         if (data.get("favorites")) {
           items = items.filter((d) => favorites.has(d.name));
@@ -103,11 +106,12 @@
         Object.assign(images, await cards(missing));
         grid.querySelectorAll("[data-image-for][hidden]").forEach((img) => showImage(img, images[img.dataset.imageFor]));
       } catch (error) {
+        if (requestId !== generation) return;
         grid.innerHTML = "";
         count.textContent = "";
         toast(error.message, { error: true });
       } finally {
-        grid.setAttribute("aria-busy", "false");
+        if (requestId === generation) grid.setAttribute("aria-busy", "false");
       }
     }
 
@@ -200,7 +204,7 @@
             ${info.url ? `<p class="small muted" style="margin-top: 2rem">Description and photos from <a href="${info.url}" target="_blank" rel="noopener">Wikipedia</a>.</p>` : ""}
           </aside>
         </div>`;
-      window.YatraMap.renderPlaces(document.getElementById("destination-map"), [data.place.lat, data.place.lon], data.attractions);
+      window.YatraMap.renderPlaces(document.getElementById("destination-map"), [data.place.lat, data.place.lon], data.attractions, data.place.name);
     } catch (error) {
       body.innerHTML = `<div class="empty-state"><p>${escapeHtml(error.message)}</p>
         <a class="button" href="/plan?destination=${encodeURIComponent(name)}">Plan a trip to ${escapeHtml(name)} anyway</a></div>`;

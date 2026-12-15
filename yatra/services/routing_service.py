@@ -38,8 +38,17 @@ def route(points: list[tuple[float, float]]) -> dict:
             return _cache[key]
     data = get_json(OSRM_URL + key, {"overview": "full", "geometries": "geojson", "steps": "false"},
                     attempts=1, timeout=8)
-    if not isinstance(data, dict) or data.get("code") != "Ok" or not data.get("routes"):
+    if not isinstance(data,dict):
+        raise ToolError("Unexpected route response")
+    if data.get("code") != "Ok" or not data.get("routes"):
         raise ToolError(f"OSRM could not route these stops ({(data or {}).get('code', 'no answer')})")
+    try:
+        return _validated_route(data,points,key)
+    except (KeyError, TypeError, AttributeError, ValueError, IndexError) as exc:
+        raise ToolError("Invalid road route data") from exc
+
+
+def _validated_route(data,points,key):
     best = data["routes"][0]
     legs = best.get("legs") or []
     if len(legs) != len(points) - 1:
@@ -52,6 +61,8 @@ def route(points: list[tuple[float, float]]) -> dict:
         "source": SOURCE,
     }
     with _lock:
+        if len(_cache) >= 256:
+            _cache.pop(next(iter(_cache)))
         _cache[key] = result
     return result
 

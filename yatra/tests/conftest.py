@@ -91,6 +91,8 @@ class Replay:
 
 @pytest.fixture(autouse=True)
 def replay(monkeypatch):
+    monkeypatch.delenv("GOOGLE_MAPS_API_KEY",raising=False)
+    monkeypatch.delenv("YATRA_OFFERS_FILE",raising=False)
     from services import geo_service, http_client, osm_service, routing_service, weather_service, wikipedia_service
 
     monkeypatch.setattr(osm_service, "NOMINATIM_GAP_SECONDS", 0)  # no need to pace recorded answers

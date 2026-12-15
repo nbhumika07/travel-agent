@@ -36,6 +36,7 @@ class TripRequest(BaseModel):
     notes: Optional[str] = Field(default=None, max_length=500)
     prompt: Optional[str] = Field(default=None, max_length=1000)
     diet: Optional[Diet] = None
+    localMode: Literal["DRIVE","WALK","BICYCLE","TRANSIT"] = "DRIVE"
     transport: Optional[Transport] = None
 
     @field_validator("destination", "origin", "notes", "prompt", mode="before")
@@ -82,6 +83,7 @@ class ReviseRequest(BaseModel):
 
 
 class AssistantRequest(BaseModel):
+    version: Optional[int] = Field(default=None, ge=1)
     message: str = Field(min_length=1, max_length=1000)
     conversationId: Optional[str] = Field(default=None, max_length=64)
     planId: Optional[str] = Field(default=None, max_length=64)
@@ -166,6 +168,7 @@ class Budget(BaseModel):
 
 
 class Recommendation(BaseModel):
+    feeTag: Optional[bool] = None
     type: Literal["tip", "place", "activity", "destination", "budget", "weather"]
     title: str
     detail: str

@@ -96,11 +96,21 @@ def job_events(job_id: str):
     start = request.headers.get("Last-Event-ID", type=int) or request.args.get("after", default=0, type=int)
 
     def stream():
+        nonlocal job
+        import time
         sent = max(start, 0)
         yield "retry: 2000\n\n"
         while True:
-            events = job.events_after(sent, wait=SSE_WAIT_SECONDS)
+            if jobs().external:
+                job = _job_or_404(job_id)
+                events = job.events_after(sent)
+                if not events:
+                    time.sleep(0.6)
+            else:
+                events = job.events_after(sent, wait=SSE_WAIT_SECONDS)
             if not events:
+                if job.status in ("completed","failed","cancelled","waiting_input"):
+                    return
                 yield ": keep-alive\n\n"
                 continue
             for event in events:

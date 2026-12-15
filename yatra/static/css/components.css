@@ -1732,7 +1732,43 @@
   border-bottom: 1px solid var(--line);
 }
 
+.trip-tools { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-block:16px; font-size:.9rem; }
+.trip-tools :is(select,input:not([type=checkbox])) { padding:9px; border:1px solid var(--line); border-radius:6px; background:white; max-width:100%; color:inherit; }
+.trip-tools label { max-width:100%; }
+#map-places { max-height:420px; overflow:auto; }
+#map-places li { padding:12px; border-bottom:1px solid var(--line); }
+@media(max-width:600px) { .trip-tools :is(select,input) { font-size:16px; } }
+#edit-plan { scroll-margin-top:100px; margin-block:24px; border-block:1px solid var(--line); padding-block:18px; }
+#edit-plan summary { cursor:pointer; font-weight:600; padding:8px 0; }
+#edit-plan label { display:grid; gap:4px; flex:1 1 155px; min-width:0; }
+#edit-plan .trip-tools { align-items:end; }
+#edit-plan select, #edit-plan input { width:100%; min-width:0; }
+#edit-plan button { min-height:42px; }
+.assistant__ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.assistant__ideas button {
+  min-height: 38px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 5px 10px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.assistant__ideas button:hover {
+  border-color: currentColor;
+}
+
 .assistant__messages {
+  grid-template-columns: minmax(0, 1fr);
+  overscroll-behavior: contain;
   flex: 1;
   list-style: none;
   margin: 0;
@@ -1744,7 +1780,9 @@
 }
 
 .message {
-  max-width: 88%;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 94%;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-m);
   font-size: var(--step--1);
@@ -1818,6 +1856,7 @@
 }
 
 .message a {
+  text-underline-offset: 3px;
   font-weight: 600;
 }
 
@@ -2180,3 +2219,38 @@
   color: var(--amber-deep);
   margin-right: 0.25em;
 }
+
+.booking-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+.booking-option {border:1px solid #82988d66;border-radius:1rem;padding:1rem;overflow-wrap:anywhere}
+.booking-option summary {cursor:pointer;font-weight:600;margin-top:.7rem}
+.booking-option label {display:grid;gap:.25rem;margin:.6rem 0;font-size:.9rem}
+.booking-option :is(input,select) {min-width:0;width:100%;padding:.5rem;border:1px solid #82988d;border-radius:.45rem}
+#booking-tabs [aria-pressed=true] {background:#154f45;color:white}
+#booking-total {margin:1rem 0}
+
+.geo-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,32%);gap:1rem;align-items:start;container-type:inline-size}
+.geo-wrap .map{height:460px;width:100%;min-width:0}
+.geo-pin{display:grid;place-items:center;color:white;font:bold 12px system-ui;width:27px;height:27px;border:2px solid white;border-radius:50%;box-shadow:0 2px 5px #0004}
+.geo-side{max-height:460px;overflow:auto;overflow-wrap:anywhere;padding:.6rem}
+.geo-side img{width:100%;max-height:160px;object-fit:cover;border-radius:12px}
+.geo-side summary{cursor:pointer;font-weight:600}
+.geo-results,.geo-summary section{display:grid;gap:.45rem;padding-block:.6rem}
+.geo-results .chip{white-space:normal;text-align:left;justify-content:start}
+.geo-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-block:.75rem}
+.geo-tools :is(input[type=search],select),.geo-summary select{max-width:100%;padding:.45rem;border:1px solid #92aba5;background:white;color:#193832;border-radius:.6rem}
+.geo-dialog{margin:auto;width:98vw;max-width:98vw;height:96dvh;max-height:96dvh;padding:1.2rem;border:0;border-radius:1rem;color:#193832;overflow:auto}
+.geo-dialog::backdrop{background:#092c2dc9}
+.geo-dialog .map{height:68dvh}
+.geo-dialog .geo-side{max-height:68dvh}
+@media(max-width:850px){
+.geo-wrap{grid-template-columns:1fr}
+.geo-wrap .map{height:43dvh}
+.geo-wrap .geo-side{max-height:38dvh}
+.geo-dialog{padding:.65rem}
+.geo-tools{font-size:.84rem;gap:.45rem}
+}
+
+.stay-options {display:grid;gap:.35rem;margin-block:.7rem;font-size:.86rem;min-width:0}
+.stay-options>div {display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin-bottom:.35rem}
+.stay-options .text-link {white-space:normal;overflow-wrap:anywhere}
+.stay-options small {font-size:.79rem;line-height:1.45}

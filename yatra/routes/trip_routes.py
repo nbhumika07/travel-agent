@@ -2,13 +2,18 @@
 from __future__ import annotations
 
 import secrets
+from services import osm_service
+from pydantic import field_validator
+from urllib.parse import urlsplit
+from typing import Literal
 
 from flask import Blueprint, request, url_for
 from pydantic import BaseModel, Field
 
 from agents import orchestrator
 from agents.common import BUDGET, ITINERARY, PLANNER, RECOMMEND, RESEARCH
-from database.models import ReviseRequest, TripRequest
+from database.models import ReviseRequest, TripRequest, Style
+from services.edits import Edit, preview
 from routes.common import accepted, body, db, start_action, trips
 from utils.errors import AppError
 
@@ -25,6 +30,27 @@ def _version_arg() -> int | None:
     if "version" in request.args and version is None:
         raise AppError("VALIDATION", "version must be a whole number.", 422)
     return version
+
+
+
+class Scenario(BaseModel):
+    travellers: int = Field(ge=1, le=12)
+    style: Style
+    version: int = Field(ge=1)
+
+
+@bp.post("/<trip_id>/estimate")
+def estimate(trip_id):
+    scenario = body(Scenario)
+    plan = trips().require_plan(trip_id, scenario.version)
+    return preview(plan, scenario.travellers, scenario.style)
+
+
+@bp.post("/<trip_id>/edit")
+def edit_trip(trip_id: str):
+    change = body(Edit)
+    trips().require_plan(trip_id)
+    return accepted(start_action("edit", {"tripId": trip_id, "change": change.model_dump()}))
 
 
 @bp.post("")
@@ -160,3 +186,52 @@ def unshare_trip(trip_id: str):
     trips().require_plan(trip_id)
     db().set_share_token(trip_id, None)
     return {"shared": False, "url": None}
+
+
+
+
+class Booking(BaseModel):
+    key: str = Field(min_length=1, max_length=400)
+    category: str = Field(min_length=1, max_length=60)
+    name: str = Field(min_length=1, max_length=240)
+    status: Literal["Not booked", "Considering", "Booked", "Not required"]
+    reference: str = Field(default="", max_length=100)
+    notes: str = Field(default="", max_length=800)
+    link: str = Field(default="", max_length=2000)
+    amount: int | None = Field(default=None, ge=0, le=100000000)
+    remove: bool = False
+
+    @field_validator("link")
+    @classmethod
+    def web_link(cls, value):
+        if value:
+            u = urlsplit(value)
+            if u.scheme != "https" or not u.hostname or u.username is not None or chr(92) in value or any(c.isspace() for c in value):
+                raise ValueError("Use a public HTTPS link without credentials")
+        return value
+
+
+@bp.route("/<trip_id>/bookings", methods=["GET", "POST"])
+def bookings(trip_id):
+    trips().require_plan(trip_id)
+    entry = body(Booking) if request.method == "POST" else None
+    with db().connect() as conn:
+        if entry and entry.remove:
+            conn.execute("DELETE FROM trip_bookings WHERE trip_id=? AND item_key=?", (trip_id, entry.key))
+        elif entry:
+            conn.execute("""INSERT INTO trip_bookings(trip_id,item_key,status,details) VALUES (?,?,?,?)
+                ON CONFLICT(trip_id,item_key) DO UPDATE SET status=excluded.status,
+                details=excluded.details, updated_at=CURRENT_TIMESTAMP""",
+                (trip_id, entry.key, entry.status, entry.model_dump_json()))
+        rows = conn.execute("SELECT details FROM trip_bookings WHERE trip_id=? ORDER BY updated_at DESC", (trip_id,))
+        return {"items": [Booking.model_validate_json(r[0]).model_dump() for r in rows]}
+
+
+@bp.post("/<trip_id>/agencies")
+def agencies(trip_id):
+    dest = trips().require_plan(trip_id)["destination"]
+    try:
+        places = osm_service.travel_agencies(dest["lat"], dest["lon"])
+    except osm_service.ToolError:
+        raise AppError("UNAVAILABLE", "Agency directory unavailable. Try the map search.", 503)
+    return {"items": places}

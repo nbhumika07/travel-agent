@@ -10,7 +10,7 @@ from agents import orchestrator
 from agents.common import BUDGET, ITINERARY, PLANNER, RECOMMEND, RESEARCH
 from routes.common import db, jobs, trips
 from services import catalog_service as catalog
-from services import pdf_service
+from services import pdf_service, budget_service
 
 bp = Blueprint("main", __name__)
 
@@ -123,13 +123,18 @@ def my_trips():
 
 
 def _trip_page(plan: dict, versions: list[dict], *, shared_token: str | None = None):
+    from services.stay_offers import offers
     public = orchestrator.public(plan)
+    public["stayOffers"] = [] if shared_token else offers(plan)
     research = plan.get("_research") or {}
     scheduled = {i["title"] for d in plan["itinerary"] for i in d["items"] if i["kind"] == "visit"}
-    unscheduled = [a for a in research.get("attractions", []) if a.get("name") not in scheduled][:10]
+    public["dailyEstimates"] = budget_service.daily_estimates(plan)
+    candidates = [a for a in research.get("attractions", []) if a.get("name") not in scheduled]
+    priority = {r.get("placeId") for r in public["recommendations"]} | set(public.get("optionalPlaces", []))
+    unscheduled = [a for i,a in enumerate(candidates) if i < 10 or a["id"] in priority]
     return render_template("trip_results.html", plan=public, versions=versions,
                            latest=versions[-1]["version"], unscheduled=unscheduled,
-                           plan_json=as_json(public), shared_token=shared_token,
+                           plan_json=as_json({**public, "alternatives": unscheduled}), shared_token=shared_token,
                            share_token=None if shared_token else db().get_share_token(plan["id"]))
 
 

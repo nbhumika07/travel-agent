@@ -7,6 +7,9 @@ Production:   gunicorn "app:create_app()" --workers 1 --threads 8 --timeout 120
 from __future__ import annotations
 
 import logging
+import threading
+import time
+from collections import deque
 import os
 import sys
 from pathlib import Path
@@ -33,9 +36,12 @@ def create_app(test_config: dict | None = None) -> Flask:
     app = Flask(__name__, instance_path=str(APP_DIR / "instance"))
     app.config.update(
         SECRET_KEY=settings.secret_key,
+        MAPS_SERVER_ROUTES=bool(os.getenv("GOOGLE_MAPS_API_KEY")),
+        MAPS_BROWSER_KEY=os.getenv("GOOGLE_MAPS_BROWSER_KEY", ""),
         DATABASE_PATH=settings.database_path,
         LEGACY_DATABASE_PATH=settings.legacy_database_path,
         JOBS_SYNCHRONOUS=False,
+        EXTERNAL_WORKER=os.getenv("YATRA_EXTERNAL_WORKER") == "1",
         JSON_SORT_KEYS=False,
         MAX_CONTENT_LENGTH=64 * 1024,
         SESSION_COOKIE_HTTPONLY=True,
@@ -50,7 +56,8 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.extensions["yatra"] = {
         "db": db,
         "trips": TripService(db),
-        "jobs": JobRunner(db, synchronous=app.config["JOBS_SYNCHRONOUS"]),
+        "jobs": JobRunner(db, synchronous=app.config["JOBS_SYNCHRONOUS"],
+                          external=app.config["EXTERNAL_WORKER"] and not app.config["TESTING"]),
     }
 
     from routes.main_routes import bp as main_bp
@@ -59,13 +66,41 @@ def create_app(test_config: dict | None = None) -> Flask:
     from routes.destination_routes import bp as destination_bp
     from routes.assistant_routes import bp as assistant_bp
 
-    for blueprint in (main_bp, api_bp, trip_bp, destination_bp, assistant_bp):
+    from routes.map_routes import bp as map_bp
+    for blueprint in (map_bp, main_bp, api_bp, trip_bp, destination_bp, assistant_bp):
         app.register_blueprint(blueprint)
 
+    if not app.testing:
+        _limit_work(app)
     _register_error_handlers(app)
     _register_headers(app)
     _version_static_urls(app)
     return app
+
+
+def _limit_work(app):
+    """Bound expensive work for this single-user app. Leave SSE and polling alone."""
+    lock = threading.Lock()
+    recent = {}
+
+    @app.before_request
+    def check_work_limit():
+        if request.method != "POST" or not request.path.startswith("/api/"):
+            return None
+        now = time.monotonic()
+        with lock:
+            if len(recent) >= 1024:
+                for ip in list(recent):
+                    if recent[ip][-1] <= now-60:
+                        del recent[ip]
+                if len(recent) >= 1024 and request.remote_addr not in recent:
+                    raise AppError("RATE_LIMIT", "Please try again in a minute.",429)
+            bucket = recent.setdefault(request.remote_addr,deque())
+            while bucket and bucket[0] <= now-60:
+                bucket.popleft()
+            if len(bucket) >= 30:
+                raise AppError("RATE_LIMIT","Too many requests. Please wait a minute.",429)
+            bucket.append(now)
 
 
 def _version_static_urls(app: Flask) -> None:

@@ -1,0 +1,44 @@
+<details id="edit-plan">
+  <summary class="display-3">Edit plan &amp; manage copies</summary>
+  <p class="muted small">Edits create a new version. Day edits refresh timings, meal suggestions and estimated costs. Full AI replanning can rearrange the whole trip.</p>
+  <form id="edit-form" class="trip-tools">
+    <label>Action
+      <select name="action">
+        {% if editable %}
+        <option value="move">Move or reorder a visit</option>
+        <option value="duration">Change visit length</option>
+        <option value="remove">Remove visit</option>
+        {% if unscheduled %}<option value="add">Add a sight</option><option value="replace">Replace a sight</option><option value="optional">Save or unsave optional sight</option>{% endif %}
+        <option value="note">Edit day note</option>
+        <option value="start">Adjust day start</option>
+        {% if plan.local and plan.local.stays %}<option value="stay">Change suggested stay</option>{% endif %}
+        {% if plan.local and plan.local.food %}<option value="meal">Change meal stop</option>{% endif %}
+        <option value="rename">Rename trip</option>
+        {% endif %}
+        <option value="duplicate">Duplicate version {{ plan.version }}</option>
+        {% if not editable %}<option value="restore">Restore version {{ plan.version }}</option>{% endif %}
+      </select>
+    </label>
+    <label data-for="move duration remove replace">Visit
+      <select name="visit">{% for d in plan.itinerary %}{% for i in d['items'] if i.kind == 'visit' %}<option value="{{ i.placeId }}">Day {{ d.day }} · {{ i.title }}</option>{% endfor %}{% endfor %}</select>
+    </label>
+    <label data-for="move add note start meal">Target day
+      <select name="day">{% for d in plan.itinerary %}<option value="{{ d.day }}">Day {{ d.day }}</option>{% endfor %}</select>
+    </label>
+    <label data-for="add replace optional">Alternative
+      <select name="alternative">{% for a in unscheduled %}<option value="{{ a.id }}">{{ a.name }}{% if a.id in plan.optionalPlaces %} · saved{% endif %}</option>{% endfor %}</select>
+    </label>
+    <label data-for="move add">Visit number <input type="number" min="1" max="20" name="position" value="1" required></label>
+    <label data-for="duration">Minutes <input type="number" name="minutes" min="10" max="360" value="60" required></label>
+    <label data-for="start">Start time <input type="time" name="start" min="06:00" max="14:00" value="09:30" required></label>
+    <label data-for="note">Day note <input name="note" maxlength="500"></label>
+    <label data-for="rename">Title <input name="title" required maxlength="100" value="{{ plan.title }}"></label>
+    {% if plan.local %}
+    <label data-for="stay">Suggested base <select name="stay">{% for s in plan.local.stays %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+    <label data-for="meal">Meal <select name="meal"></select></label>
+    <label data-for="meal">Restaurant <select name="restaurant"></select></label>
+    {% endif %}
+    <button type="submit" class="button">Save change</button>
+  </form>
+  {% if plan.optionalPlaces %}<p>Shortlist</p>{% for a in unscheduled if a.id in plan.optionalPlaces %}<button class="chip" data-pick="{{ a.id }}" type="button">{{ a.name }}</button>{% endfor %}{% endif %}
+</details>

@@ -49,6 +49,7 @@
       request.budget = number("budget");
       request.currency = text("currency") || "INR";
     }
+    if (text("localMode")) request.localMode = text("localMode");
     if (text("style")) request.style = text("style");
     if (text("pace")) request.pace = text("pace");
     if (text("notes")) request.notes = text("notes");

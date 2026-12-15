@@ -16,7 +16,7 @@ def chat():
     if trip_id:
         trips().require_plan(trip_id)  # 404 before starting a job
     return accepted(start_action("assistant", {"tripId": trip_id, "message": message.message,
-                                               "conversationId": message.conversationId}))
+                                               "conversationId": message.conversationId, "version": message.version}))
 
 
 @bp.get("/<conversation_id>")

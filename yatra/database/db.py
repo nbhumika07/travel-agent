@@ -301,12 +301,29 @@ class Database:
         job["events"] = events
         return job
 
-    def interrupt_unfinished_jobs(self) -> int:
+    def claim_job(self):
+        """Serialize the claim, then release the database before doing network I/O."""
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT id FROM jobs WHERE status='queued' AND cancel_requested=0 "
+                               "ORDER BY created_at, rowid LIMIT 1").fetchone()
+            if row:
+                conn.execute("UPDATE jobs SET status='running',updated_at=? WHERE id=?", (now_iso(), row["id"]))
+                return row["id"]
+        return None
+
+    def cancellation_requested(self, job_id):
+        with self.connect() as conn:
+            row = conn.execute("SELECT cancel_requested FROM jobs WHERE id=?", (job_id,)).fetchone()
+            return bool(row and row[0])
+
+    def interrupt_unfinished_jobs(self, preserve_queue=False) -> int:
         """Jobs that were queued or running when the server stopped can't continue: mark them
         failed (with an error event, so a waiting page stops waiting) and let them be retried."""
         error = {"code": "INTERRUPTED", "message": "The server restarted before this finished. Try again."}
         with self.connect() as conn:
-            rows = conn.execute("SELECT id FROM jobs WHERE status IN ('queued', 'running', 'revising')").fetchall()
+            rows = conn.execute("SELECT id FROM jobs WHERE status IN ('running','revising') "
+                                "OR (status='queued' AND ?=0)", (int(preserve_queue),)).fetchall()
             for row in rows:
                 seq = conn.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM job_events WHERE job_id = ?",
                                    (row["id"],)).fetchone()[0]
@@ -314,7 +331,7 @@ class Database:
                              (row["id"], seq, json.dumps({"id": seq, "type": "error", **error})))
                 conn.execute("UPDATE jobs SET status = 'failed', error = ?, updated_at = ? WHERE id = ?",
                              (json.dumps(error), now_iso(), row["id"]))
-            conn.execute("DELETE FROM jobs WHERE updated_at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-14 days')")
+            conn.execute("DELETE FROM jobs WHERE status IN ('completed','failed','cancelled','waiting_input') AND updated_at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-14 days')")
         return len(rows)
 
     # ---- sharing -------------------------------------------------------------------------
@@ -360,7 +377,7 @@ class Database:
                 return
         imported = 0
         try:
-            source = sqlite3.connect(f"file:{Path(legacy_path).as_posix()}?mode=ro", uri=True)
+            source = sqlite3.connect(f"{Path(legacy_path).resolve().as_uri()}?mode=ro", uri=True)
             source.row_factory = sqlite3.Row
             tables = {r[0] for r in source.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
             plans = [json.loads(r["body"]) for r in source.execute("SELECT body FROM plans")] if "plans" in tables else []

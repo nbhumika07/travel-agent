@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import uuid
 
-from agents import assistant, orchestrator
+from agents import assistant, orchestrator, conversation
 from database.db import Database
 from utils.clock import now_iso
 from utils.errors import AppError, ToolError
@@ -85,11 +85,24 @@ class TripService:
         return {"tripId": plan["id"], "version": plan["version"], "status": plan["status"],
                 "needsInput": plan.get("needsInput"), "local": plan["local"]}
 
-    def chat(self, trace: Trace, message: str, conversation_id: str | None, trip_id: str | None) -> dict:
+    def chat(self, trace: Trace, message: str, conversation_id: str | None, trip_id: str | None, version=None) -> dict:
         conversation_id = conversation_id or uuid.uuid4().hex[:12]
-        plan = self.require_plan(trip_id) if trip_id else None
+        plan = self.require_plan(trip_id, version) if trip_id else None
         history = self.db.get_messages(conversation_id, limit=12)
         self.db.add_message(conversation_id, "user", message, {"tripId": trip_id})
+        if plan:
+            history = [m for m in history if m["extra"].get("tripId") == trip_id]
+            handled = conversation.respond(self, trace, plan, message, history)
+            if handled:
+                extra = handled.pop("memory", {})
+                self.db.add_message(conversation_id, "assistant", handled["reply"],
+                                    {"tripId":trip_id, "intent":handled["intent"], **extra})
+                return {"conversationId":conversation_id, **handled}
+        else:
+            message, response = conversation.discovery(message, history)
+            if response:
+                self.db.add_message(conversation_id,"assistant",response["reply"],response.pop("memory"))
+                return {"conversationId":conversation_id,**response}
         intent = assistant.classify(trace, message, plan, history)
         result: dict = {"conversationId": conversation_id, "intent": intent}
         if intent == "new_plan":
@@ -101,7 +114,9 @@ class TripService:
             else:
                 reply = outcome["needsInput"]["question"]
         elif intent == "modify_plan":
-            outcome = self.revise(trace, plan["id"], message)
+            if version is not None or not conversation.pace_only(message):
+                return conversation.propose(self, conversation_id, plan, message)
+            outcome = self.revise(trace, trip_id, message)
             result.update(outcome)
             if outcome.get("tripId"):
                 new = self.db.get_plan(outcome["tripId"])

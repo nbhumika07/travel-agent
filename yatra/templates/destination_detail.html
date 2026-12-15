@@ -7,6 +7,8 @@
   <div class="wrap destination-hero__inner">
     <p class="trip-hero__eyebrow"><a href="{{ url_for('main.destinations') }}">Destinations</a>{% if entry %} / {{ entry.country }}{% endif %}</p>
     <h1 class="display-1">{{ name }}</h1>
+    <div class="trip-tools">{% for kind in ['Hotels','Restaurants','Attractions','Guided tours','Travel agencies','Transit stations'] %}
+    <a class="chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query={{ (kind ~ ' in ' ~ name)|urlencode }}">{{ kind }}</a>{% endfor %}</div>
     <p class="lead" data-description>{% if entry %}{{ entry.tags | join(', ') | capitalize }}{% endif %}</p>
     <div class="button-row">
       <a class="button button--accent" href="{{ url_for('main.planner', destination=name) }}">Plan a trip to {{ name }}</a>
@@ -20,6 +22,9 @@
 </div>
 {% endblock %}
 {% block scripts %}
+{% if config.MAPS_BROWSER_KEY %}
+<script>window.yatraServerRoutes={{ config.MAPS_SERVER_ROUTES|tojson }}; window.gm_authFailure = () => {window.yatraGoogleFailed=true; window.dispatchEvent(new Event('maps-auth-failed'));};</script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ config.MAPS_BROWSER_KEY | urlencode }}&amp;libraries=places&amp;v=weekly"></script>{% endif %}
 <script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
 <script src="{{ url_for('static', filename='js/map.js') }}"></script>
 <script src="{{ url_for('static', filename='js/destinations.js') }}"></script>

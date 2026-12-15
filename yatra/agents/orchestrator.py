@@ -254,10 +254,15 @@ def _assemble(state: dict, trace: Trace, base: dict | None, instruction: str | N
         "journey": state.get("journey"),
     }
     validated = Plan.model_validate(_jsonable(plan)).model_dump()
+    if base and base.get("_customTitle"):
+        validated["title"] = validated["_customTitle"] = base["_customTitle"]
+    validated["optionalPlaces"] = (base or {}).get("optionalPlaces", [])
     validated["_requirements"] = _jsonable(req)
     validated["_excluded"] = state.get("excluded") or []
     validated["_pinned"] = req.get("_pinned") or []
     validated["_research"] = _jsonable(state["research"])
+    from services.activities import enrich
+    enrich(validated)
     return validated
 
 

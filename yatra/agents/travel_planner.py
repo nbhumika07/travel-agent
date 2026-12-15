@@ -53,9 +53,9 @@ def _clean_llm_fields(data: dict) -> dict:
         except (KeyError, ValueError, TypeError):
             pass
     for key, lo, hi in (("days", 1, 14), ("travellers", 1, 12)):
-        if isinstance(data.get(key), (int, float)) and lo <= int(data[key]) <= hi:
+        if type(data.get(key)) in (int, float) and lo <= data[key] <= hi and int(data[key]) == data[key]:
             out[key] = int(data[key])
-    if isinstance(data.get("budget"), (int, float)) and data["budget"] > 0:
+    if type(data.get("budget")) in (int, float) and 0 < data["budget"] <= 100_000_000:
         out["budget"] = float(data["budget"])
     if isinstance(data.get("currency"), str) and fx.supported(data["currency"].upper()):
         out["currency"] = data["currency"].upper()
@@ -119,10 +119,10 @@ def _interpret_change(trace, instruction: str, plan: dict, today: date) -> dict:
             if isinstance(raw.get(key), list):
                 changes[key] = [i for i in raw[key] if i in catalog.INTERESTS]
         if isinstance(raw.get("excludePlaces"), list):
-            changes["excludePlaces"] = [p for p in raw["excludePlaces"] if p in known_ids]
+            changes["excludePlaces"] = [p for p in raw["excludePlaces"] if isinstance(p,str) and p in known_ids]
         researched = {a["id"] for a in (plan.get("_research") or {}).get("attractions", [])}
         if isinstance(raw.get("includePlaces"), list):
-            changes["includePlaces"] = [p for p in raw["includePlaces"] if p in researched]
+            changes["includePlaces"] = [p for p in raw["includePlaces"] if isinstance(p,str) and p in researched]
         for key in ("cheaper", "regenerate"):
             if raw.get(key) is True:
                 changes[key] = True
@@ -399,7 +399,10 @@ def _shape_question(trace, req: dict, shape: dict, prompt: str) -> dict | None:
         if anchor["status"] != "resolved":
             return None
         centre = anchor["place"]
-        around = resolver.nearby(centre)
+        around = resolver.nearby(centre, limit=60 if "beaches" in prompt.lower() else 5)
+        if "beaches" in prompt.lower():
+            beaches = {d["name"] for d in catalog.destinations() if "beaches" in d["tags"]}
+            around = [a for a in around if a["name"] in beaches][:5]
         trace.add(PLANNER, "decision", f"Asked for places near {centre['name']}",
                   ", ".join(f"{p['name']} ({p['distanceKm']} km)" for p in around))
         options = [_option(p, label=f"{p['name']} — {p['distanceKm']} km away",

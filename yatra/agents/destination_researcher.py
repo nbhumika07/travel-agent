@@ -42,6 +42,8 @@ def research_node(state: dict, config: RunnableConfig) -> dict:
         trace.add(RESEARCH, "decision", "Reused research from the previous version",
                   f"{len(base['_research']['attractions'])} attractions; destination and interests unchanged")
         research = dict(base["_research"])
+        research["attractions"] = [a for a in research["attractions"] if not a.get("optionalActivity")
+                                   or a["id"] in (req.get("_pinned") or [])]
         if req.get("startDate") and (str(req["startDate"]) != base.get("startDate") or not research.get("weather")):
             research["weather"] = _weather(trace, req, place, chosen_by="rules")
         if state.get("refreshPlaces") or not research.get("localSource"):

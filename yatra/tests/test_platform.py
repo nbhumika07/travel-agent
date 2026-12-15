@@ -13,7 +13,7 @@ from services import llm_service as llm
 def test_health_reports_modes(client):
     body = client.get("/api/health").get_json()
     assert body["status"] == "ok" and body["llm"]["enabled"] is False
-    assert body["storage"]["mode"] == "sqlite" and body["storage"]["schemaVersion"] == 2
+    assert body["storage"]["mode"] == "sqlite" and body["storage"]["schemaVersion"] == 3
 
 
 def test_unusable_database_path_falls_back_to_memory(tmp_path):

@@ -51,6 +51,9 @@
           </div>
         </div>
         <div class="field">
+          <label for="localMode">Getting around</label>
+          <select id="localMode" name="localMode"><option value="DRIVE">Driving</option><option value="WALK">Walking</option><option value="BICYCLE">Cycling</option><option value="TRANSIT">Public transport</option></select>
+        </div><div class="field">
           <label for="style">Stays</label>
           <select id="style" name="style">
             <option value="">Let Yatra decide</option>
@@ -97,7 +100,9 @@
     {% with mode="intro" %}{% include "components/agent_list.html" %}{% endwith %}
   </aside>
 </section>
+{% include "components/assistant_panel.html" %}
 {% endblock %}
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
 <script src="{{ url_for('static', filename='js/planner.js') }}"></script>
 {% endblock %}

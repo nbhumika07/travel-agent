@@ -224,3 +224,63 @@ def test_destination_suggestions_and_clarification(server, browser):
     page.wait_for_url("**/trips/**", timeout=60000)
     assert "Bilaspur, Himachal Pradesh, India" in page.inner_text(".trip-hero__eyebrow")
     assert not errors, errors
+    page.close()
+
+
+@pytest.mark.parametrize("width", [1366, 768, 390])
+def test_saved_trip_controls(server, browser, width):
+    page = browser.new_page(viewport={"width":width,"height":850})
+    errors = watch_errors(page)
+    job = page.request.post(server+"/api/trips", data=conftest.BASE_REQUEST).json()
+    page.goto(server+"/plan/progress/"+job["jobId"])
+    page.wait_for_url("**/trips/**", timeout=60000)
+    page.select_option("#map-day","2")
+    page.click("#map-list")
+    assert "Day 1" not in page.inner_text("#map-places")
+    assert "Day 2" in page.inner_text("#map-places")
+    page.click("#map-list")
+    page.locator(".place-card__map:visible").first.click()
+    page.wait_for_selector(".leaflet-popup-content")
+    page.fill("#stay-filters input[type=search]", "nomatchxyz")
+    assert page.locator("[data-stay]:visible").count()==0
+    page.locator("#budget details summary").first.click()
+    page.fill("#budget-preview input","4")
+    page.click("#budget-preview button")
+    page.wait_for_function("document.querySelector('#budget-preview output').textContent.includes('per person')")
+    page.click(".assistant-launcher")
+    page.click('[data-question="Compare hotels"]')
+    page.wait_for_selector("#assistant-messages strong")
+    page.fill("#assistant-input","Show me day two")
+    page.press("#assistant-input","Enter")
+    page.locator("#assistant-messages").get_by_text("Day 2",exact=True).first.wait_for()
+    assert page.locator("#assistant-messages").evaluate("el=>el.scrollWidth<=el.clientWidth")
+    page.press("#assistant-input","Escape")
+    page.click('#edit-plan summary')
+    page.select_option("#edit-form select[name=action]","rename")
+    page.fill("#edit-form input[name=title]","Winter break")
+    page.click("#edit-form button")
+    page.wait_for_url("**/trips/*?version=2")
+    page.reload()
+    assert "Winter break" in page.inner_text("h1")
+    assert not errors,errors
+    page.close()
+
+
+def test_booking_dashboard(server, browser):
+    page = browser.new_page(viewport={"width":390,"height":850})
+    page.set_default_timeout(9000)
+    errors = watch_errors(page)
+    job = page.request.post(server+"/api/trips", data=conftest.BASE_REQUEST).json()
+    page.goto(server+"/plan/progress/"+job["jobId"], wait_until="domcontentloaded")
+    page.wait_for_url("**/trips/**", timeout=30000, wait_until="domcontentloaded")
+    page.locator("#booking-tabs").get_by_text("Flights", exact=True).click()
+    page.click("#booking-list summary")
+    page.fill("#booking-list input[type=text]:first-of-type", "XYZ")
+    page.click("#booking-list button[type=submit]")
+    page.wait_for_selector("#booking-list button.chip", state="attached")
+    page.reload(wait_until="domcontentloaded")
+    page.locator("#booking-tabs").get_by_text("Saved", exact=True).click()
+    page.click("#booking-list summary")
+    assert page.locator("#booking-list input[type=text]").first.input_value()=="XYZ"
+    assert not errors, errors
+    page.close()

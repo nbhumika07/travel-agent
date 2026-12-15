@@ -118,14 +118,15 @@ class Job:
 
 
 class JobRunner:
-    def __init__(self, store=None, synchronous: bool = False, max_workers: int = MAX_WORKERS):
+    def __init__(self, store=None, synchronous: bool = False, max_workers: int = MAX_WORKERS, external=False):
+        self.external = external
         self.store = store
         self.synchronous = synchronous  # tests: run the work before returning
         self._jobs: dict[str, Job] = {}
         self._lock = threading.Lock()
-        self._pool = None if synchronous else ThreadPoolExecutor(max_workers=max_workers,
+        self._pool = None if synchronous or external else ThreadPoolExecutor(max_workers=max_workers,
                                                                  thread_name_prefix="yatra-job")
-        if store is not None:
+        if store is not None and not external:
             interrupted = store.interrupt_unfinished_jobs()
             if interrupted:
                 logger.warning("%d job(s) were interrupted by the last shutdown", interrupted)
@@ -135,6 +136,8 @@ class JobRunner:
         job = Job(kind, self.store)
         if self.store:
             self.store.create_job(job.id, kind, trip_id, payload or {})
+        if self.external:
+            return job
         with self._lock:
             self._prune()
             self._jobs[job.id] = job
@@ -161,6 +164,8 @@ class JobRunner:
         job = self.get(job_id)
         if job is None or job.status in TERMINAL:
             return job
+        if self.external:
+            job._store = self.store
         job.cancel_requested = True
         if self.store:
             self.store.update_job(job.id, cancel_requested=True)
@@ -176,7 +181,7 @@ class JobRunner:
         job.push({"type": "status", "status": "running"})
 
         def stop() -> None:
-            if job.cancel_requested:
+            if job.cancel_requested or (getattr(job,"external",False) and job._store.cancellation_requested(job.id)):
                 raise JobCancelled()
 
         trace = Trace(job.push, check_cancel=stop)
